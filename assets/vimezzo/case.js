@@ -1,0 +1,10 @@
+(()=>{'use strict';
+const stage=document.querySelector('.vc-stage');if(!stage)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let frame=0,visible=false;
+const update=()=>{frame=0;if(!visible||reduced.matches||document.documentElement.classList.contains('motion-paused')){stage.style.removeProperty('--vc-rise');return}const r=stage.getBoundingClientRect();stage.style.setProperty('--vc-rise',Math.max(-10,Math.min(10,(r.top-innerHeight*.3)*.025))+'px')};
+const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()}).observe(stage);
+addEventListener('scroll',schedule,{passive:true});reduced.addEventListener('change',schedule);
+new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+})();

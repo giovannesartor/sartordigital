@@ -1,0 +1,12 @@
+// Run with Sharp available in NODE_PATH. Uses the official vector mark and a real QA screenshot.
+const sharp=require('sharp'),fs=require('fs');
+const content=JSON.parse(fs.readFileSync('docs/vimezzo-content.json'));
+const symbol=fs.readFileSync('assets/vimezzo/symbol.svg').toString('base64');
+const mark=fs.readFileSync('assets/signature-mark.svg').toString('base64');
+
+const copy={pt:['Inteligência artificial.','Automação audiovisual.'],en:['Artificial intelligence.','Video automation.'],es:['Inteligencia artificial.','Automatización audiovisual.']};
+(async()=>{const shot=(await sharp('assets/vimezzo/studio-library.webp').png().toBuffer()).toString('base64');for(const [lang,c] of Object.entries(content)){
+const lines=copy[lang];
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#17131f"/><stop offset="1" stop-color="#101613"/></linearGradient><clipPath id="screen"><rect x="467" y="132" width="690" height="456" rx="12"/></clipPath></defs><rect width="1200" height="630" fill="url(#g)"/><path d="M0 523H1200" stroke="#c6aeff" opacity=".18"/><image href="data:image/svg+xml;base64,${symbol}" x="58" y="60" width="70" height="70"/><text x="58" y="228" fill="#f4f1e9" font-family="Arial,sans-serif" font-size="56" font-weight="600" letter-spacing="-2">Vimezzo</text><text x="58" y="290" fill="#f4f1e9" font-family="Arial,sans-serif" font-size="56" font-weight="600" letter-spacing="-2">Studio</text><text x="60" y="350" fill="#c6aeff" font-family="Arial,sans-serif" font-size="22">${lines[0]}</text><text x="60" y="383" fill="#c6aeff" font-family="Arial,sans-serif" font-size="22">${lines[1]}</text><rect x="58" y="425" width="320" height="38" rx="19" fill="#c6aeff16" stroke="#c6aeff55"/><text x="78" y="450" fill="#e4d9fa" font-family="Arial,sans-serif" font-size="16">${c.status} · macOS</text><image href="data:image/png;base64,${shot}" x="467" y="132" width="690" height="456" clip-path="url(#screen)"/><text x="467" y="104" fill="#b9b2c5" font-family="Arial,sans-serif" font-size="14">${c.capture}</text><image href="data:image/svg+xml;base64,${mark}" x="58" y="548" width="32" height="32"/><text x="102" y="571" fill="#f2f3e9" font-family="Arial,sans-serif" font-size="21">Sartor Digital</text></svg>`;
+await sharp(Buffer.from(svg)).png().toFile(`assets/vimezzo/og-${lang}.png`);
+} })();
