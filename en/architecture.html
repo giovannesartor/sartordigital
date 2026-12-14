@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var t=localStorage.getItem('sd-theme')||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);})();</script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Architecture and security — Sartor Digital</title>
+<meta content="Behind the customer experience, we connect support, business rules and data. The structure below shows how those parts work together." name="description"/>
+<meta content="#F7F8FA" name="theme-color"/>
+<meta content="AGS Consultoria e Participações Ltda." name="author"/>
+<link href="https://sartordigital.online/en/architecture" rel="canonical"/>
+<link href="https://sartordigital.online/arquitetura" hreflang="pt-br" rel="alternate"/>
+<link href="https://sartordigital.online/en/architecture" hreflang="en-us" rel="alternate"/>
+<link href="https://sartordigital.online/es/arquitectura" hreflang="es-es" rel="alternate"/>
+<link href="https://sartordigital.online/arquitetura" hreflang="x-default" rel="alternate"/>
+<meta content="Architecture and security — Sartor Digital" property="og:title"/>
+<meta content="Behind the customer experience, we connect support, business rules and data. The structure below shows how those parts work together." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://sartordigital.online/en/architecture" property="og:url"/>
+<meta content="https://sartordigital.online/en/og-image.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Architecture and security — Sartor Digital" name="twitter:title"/>
+<meta content="Behind the customer experience, we connect support, business rules and data. The structure below shows how those parts work together." name="twitter:description"/>
+<meta content="https://sartordigital.online/en/og-image.png" name="twitter:image"/>
+<link href="../assets/signature-mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+<link href="../assets/icons.css?v=20261116" rel="stylesheet"/><link href="../assets/experience.css?v=20261116-6" rel="stylesheet"/><link rel="stylesheet" href="/assets/home.css"/></head>
+<body class="sd-engineering"><a class="skip-link" href="#main">Skip to content</a>
+<div class="bg-grid"></div>
+<div class="bg-halo"></div>
+<div class="scroll-bar"><div class="scroll-fill" id="scrollFill"></div></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="/en/#home">
+<img alt="" class="logo-mark" height="34" src="../assets/signature-mark.svg" width="34"/>
+      Sartor Digital
+    </a>
+<div class="nav-links">
+<a href="/en/#cases">Work</a>
+<a href="/en/#care">Sartor Care</a>
+<a href="/en/#servicos">Services</a>
+<a href="/en/#produtos">Products</a>
+<a href="/en/#sobre">About</a>
+<a href="/en/#processo">Process</a>
+<a href="/en/#faq">FAQ</a>
+</div>
+<div class="nav-actions">
+<div class="lang-pill"><a class="lang-btn" href="/arquitetura">PT</a><a class="lang-btn active" href="/en/architecture">EN</a><a class="lang-btn" href="/es/arquitectura">ES</a></div>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle" title="Toggle theme"><i aria-hidden="true" class="fas fa-moon" id="themeIcon"></i><svg aria-hidden="true" class="sd-icon sd-theme-sun" data-icon="sun" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><svg aria-hidden="true" class="sd-icon sd-theme-moon" data-icon="moon" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"></path></svg></button>
+<a class="nav-cta" href="/en/#contato">Initial assessment</a>
+</div>
+<button aria-label="Menu" class="mob-toggle" id="mobToggle"><svg aria-hidden="true" class="sd-icon" data-icon="menu" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+</div>
+</nav>
+<main id="main"><section class="section" data-section="03" id="arquitetura">
+<div class="wrap">
+<div class="section-head fade-in"><div class="section-tag">architecture</div><h1 class="section-title">How technology supports your operations</h1><p class="section-sub">Behind the customer experience, we connect support, business rules and data. The structure below shows how those parts work together.</p></div>
+<div class="arch-diagram fade-in">
+<svg aria-label="Architecture diagram: client, edge/CDN, API, queues and workers, database and AI layer, with observability" class="arch-svg" role="img" viewbox="0 0 920 250" xmlns="http://www.w3.org/2000/svg">
+<path class="arch-flow" d="M110,80 H210"></path>
+<path class="arch-flow" d="M310,80 H410"></path>
+<path class="arch-flow" d="M510,80 H610"></path>
+<path class="arch-flow" d="M710,80 H810"></path>
+<path class="arch-flow" d="M460,110 V170"></path>
+<g class="arch-node"><rect height="50" rx="9" width="90" x="20" y="55"></rect><text text-anchor="middle" x="65" y="80">Client</text><text class="sub" text-anchor="middle" x="65" y="95">web · mobile</text></g>
+<g class="arch-node hi"><rect height="50" rx="9" width="95" x="215" y="55"></rect><text text-anchor="middle" x="262" y="80">Edge / CDN</text><text class="sub" text-anchor="middle" x="262" y="95">Cloudflare</text></g>
+<g class="arch-node"><rect height="50" rx="9" width="95" x="415" y="55"></rect><text text-anchor="middle" x="462" y="80">API</text><text class="sub" text-anchor="middle" x="462" y="95">auth · rate limit</text></g>
+<g class="arch-node"><rect height="50" rx="9" width="95" x="615" y="55"></rect><text text-anchor="middle" x="662" y="78">Queues</text><text class="sub" text-anchor="middle" x="662" y="93">workers · jobs</text></g>
+<g class="arch-node hi"><rect height="50" rx="9" width="90" x="815" y="55"></rect><text text-anchor="middle" x="860" y="78">Data</text><text class="sub" text-anchor="middle" x="860" y="93">Postgres · Redis</text></g>
+<g class="arch-node"><rect height="50" rx="9" width="105" x="410" y="170"></rect><text text-anchor="middle" x="462" y="193">AI layer</text><text class="sub" text-anchor="middle" x="462" y="208">RAG · vector db</text></g>
+<g class="arch-node hi"><rect height="50" rx="9" width="285" x="620" y="170"></rect><text text-anchor="middle" x="762" y="193">Observability</text><text class="sub" text-anchor="middle" x="762" y="208">logs · metrics · alerts · tracing</text></g>
+</svg>
+<svg aria-label="Architecture diagram: client, edge/CDN, API, queues and workers, database and AI layer, with observability" class="arch-svg sd-compact" role="img" viewbox="0 0 300 302" xmlns="http://www.w3.org/2000/svg">
+<path class="arch-flow" d="M128 37 H172"></path>
+<path class="arch-flow" d="M232 64 V86"></path>
+<path class="arch-flow" d="M232 140 V162"></path>
+<path class="arch-flow" d="M172 189 H128"></path>
+<path class="arch-flow" d="M128 113 H172"></path>
+<g class="arch-node"><rect height="54" rx="9" width="120" x="8" y="10"></rect><text text-anchor="middle" x="68" y="35">Client</text><text class="sub" text-anchor="middle" x="68" y="51">web · mobile</text></g>
+<g class="arch-node hi"><rect height="54" rx="9" width="120" x="172" y="10"></rect><text text-anchor="middle" x="232" y="35">Edge / CDN</text><text class="sub" text-anchor="middle" x="232" y="51">Cloudflare</text></g>
+<g class="arch-node"><rect height="54" rx="9" width="120" x="172" y="86"></rect><text text-anchor="middle" x="232" y="111">API</text><text class="sub" text-anchor="middle" x="232" y="127">auth · rate limit</text></g>
+<g class="arch-node"><rect height="54" rx="9" width="120" x="172" y="162"></rect><text text-anchor="middle" x="232" y="187">Queues</text><text class="sub" text-anchor="middle" x="232" y="203">workers · jobs</text></g>
+<g class="arch-node hi"><rect height="54" rx="9" width="120" x="8" y="162"></rect><text text-anchor="middle" x="68" y="187">Data</text><text class="sub" text-anchor="middle" x="68" y="203">Postgres · Redis</text></g>
+<g class="arch-node"><rect height="54" rx="9" width="120" x="8" y="86"></rect><text text-anchor="middle" x="68" y="111">AI layer</text><text class="sub" text-anchor="middle" x="68" y="127">RAG · vector db</text></g>
+<g class="arch-node hi"><rect height="54" rx="9" width="282" x="9" y="238"></rect><text text-anchor="middle" x="150" y="263">Observability</text><text class="sub" text-anchor="middle" x="150" y="279">logs · metrics · alerts · tracing</text></g>
+</svg>
+</div>
+<div class="arch-legend">
+<div class="arch-leg fade-in"><i class="fas fa-bolt"></i><div><b>Edge first</b><span>Content and cache at the edge (Cloudflare) for low latency anywhere in the world.</span></div></div>
+<div class="arch-leg fade-in"><i class="fas fa-shield-halved"></i><div><b>Guarded API</b><span>Authentication, rate limiting and validation before any business rule touches the data.</span></div></div>
+<div class="arch-leg fade-in"><i class="fas fa-layer-group"></i><div><b>Async work</b><span>Queues, workers and background jobs so the system doesn't stall under load.</span></div></div>
+<div class="arch-leg fade-in"><i class="fas fa-database"></i><div><b>Resilient data</b><span>PostgreSQL as source of truth, Redis for cache and speed under load.</span></div></div>
+<div class="arch-leg fade-in"><i class="fas fa-brain"></i><div><b>AI on your data</b><span>RAG and semantic search with a vector database — grounded answers, not guesswork.</span></div></div>
+<div class="arch-leg fade-in"><i class="fas fa-chart-area"></i><div><b>Observability</b><span>Logs, metrics and alerts from day 1 — issues caught before the customer notices.</span></div></div>
+</div>
+</div>
+</section><section class="section" data-section="08" id="seguranca">
+<div class="wrap">
+<div class="section-head fade-in"><div class="section-tag">security &amp; compliance</div><h2 class="section-title">Security is not an add-on</h2><p class="section-sub">For fintech, healthtech and agtech, data is a responsibility. I treat it that way from the first line.</p></div>
+<div class="sec-grid">
+<div class="g-card sec-card fade-in"><i class="fas fa-user-lock"></i><h4>Robust authentication</h4><p>OAuth and SSO where applicable, secure sessions and least-privilege principle.</p></div>
+<div class="g-card sec-card fade-in"><i class="fas fa-key"></i><h4>Protected data</h4><p>Encryption in transit and at rest; secrets kept out of code, in a config vault.</p></div>
+<div class="g-card sec-card fade-in"><i class="fas fa-scale-balanced"></i><h4>Privacy by design</h4><p>Compliance considered in the data model — consent, minimization and retention.</p></div>
+<div class="g-card sec-card fade-in"><i class="fas fa-gauge-high"></i><h4>Resilience</h4><p>Rate limiting, queues and cache to handle traffic spikes without bringing the system down.</p></div>
+</div>
+</div>
+</section><div class="wrap sd-engineering-end"><a href="/en/#contato" class="btn-primary">Discuss a project <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="/en/stack" class="btn-ghost">Explore our stack <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></main><footer class="footer">
+<div class="wrap">
+<div class="footer-top">
+<div class="footer-brand">
+<a class="nav-logo" href="/en/#home"><img alt="" class="logo-mark" height="34" src="../assets/signature-mark.svg" width="34"/> Sartor Digital</a>
+<p>AI, custom systems and software evolution for B2B operations. Remote service throughout Brazil, in Portuguese, English and Spanish.</p>
+</div>
+<div class="footer-col">
+<h5>Company</h5>
+<a href="/en/#servicos">Services</a>
+<a href="/en/#cases">Cases</a>
+<a href="/en/#produtos">Products</a>
+<a href="/en/#sobre">About</a>
+<a href="/en/#processo">Process</a>
+</div>
+<div class="footer-col">
+<h5>Technical</h5>
+<a href="/en/architecture">Architecture</a>
+<a href="/en/stack">Stack</a>
+<a href="/en/architecture#seguranca">Security &amp; privacy</a>
+<a href="/en/#faq">FAQ</a>
+</div>
+<div class="footer-col">
+<h5>Contact</h5>
+<a href="https://calendly.com/giovannesartor" rel="noopener" target="_blank">Book a call</a>
+<a href="https://wa.me/5554993031264" rel="noopener" target="_blank">WhatsApp</a>
+<a href="mailto:contato@sartordigital.online">E-mail</a>
+<a href="/en/care">Sartor Care</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p class="footer-copy">© 2026 Sartor Digital · A brand operated by AGS Consultoria e Participações Ltda. · Brazilian CNPJ 69.350.813/0001-08. All rights reserved.</p>
+<div class="footer-socials">
+<a aria-label="Instagram" class="f-social" href="https://www.instagram.com/sartordigital" rel="noopener" target="_blank"><i class="fab fa-instagram"></i></a>
+<a aria-label="LinkedIn" class="f-social" href="https://www.linkedin.com/in/giovannesartor/" rel="noopener" target="_blank"><i class="fab fa-linkedin"></i></a>
+<a aria-label="WhatsApp" class="f-social" href="https://wa.me/5554993031264" rel="noopener" target="_blank"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+</div>
+</footer>
+<a aria-label="WhatsApp" class="wa-float" href="https://wa.me/5554993031264?text=Ol%C3%A1%2C%20Giovanne!%20Vim%20pelo%20site%20e%20quero%20conversar." rel="noopener" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<script>
+  window.addEventListener('scroll',()=>{
+    const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+    document.getElementById('scrollFill').style.width=Math.min(pct,100)+'%';
+    document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+  });
+  const html=document.documentElement,btn=document.getElementById('themeToggle'),icon=document.getElementById('themeIcon');
+  const saved=localStorage.getItem('sd-theme')||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+  html.setAttribute('data-theme',saved);icon.className=saved==='dark'?'fas fa-sun':'fas fa-moon';
+  btn.addEventListener('click',()=>{const next=html.getAttribute('data-theme')==='dark'?'light':'dark';html.setAttribute('data-theme',next);icon.className=next==='dark'?'fas fa-sun':'fas fa-moon';localStorage.setItem('sd-theme',next);});
+  const obs=new IntersectionObserver((es)=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),Math.min(i*50,300));obs.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+  const cntObs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target,t=parseInt(el.dataset.count);let c=0;const step=Math.max(1,Math.ceil(t/40));const iv=setInterval(()=>{c=Math.min(c+step,t);el.textContent=c;if(c>=t)clearInterval(iv);},34);cntObs.unobserve(el);}});},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>cntObs.observe(el));
+  const mobBtn=document.getElementById('mobToggle'),navEl=document.getElementById('nav');
+  mobBtn.addEventListener('click',()=>navEl.classList.toggle('nav-open'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>navEl.classList.remove('nav-open')));
+</script>
+<script src="../assets/site-v2.js?v=signature-2"></script>
+<script src="../assets/studio.js?v=icons-20261116"></script><script>(()=>{const b=document.getElementById('themeToggle');if(!b)return;const sync=()=>{const dark=document.documentElement.dataset.theme==='dark';b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');b.title=b.getAttribute('aria-label');b.setAttribute('aria-pressed',String(dark));const i=document.getElementById('themeIcon');if(i)i.className=dark?'fas fa-sun':'fas fa-moon';};sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();</script>
+</body></html>

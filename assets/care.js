@@ -67,8 +67,13 @@
   for (const input of [el('plan'),...extras]) input.addEventListener('change',()=>{pay=false;render()})
   mode.addEventListener('click',()=>{pay=!pay;render();(pay?el('document'):el('message')).focus()})
   form.addEventListener('input',()=>{id=null})
-  render()
   const returned = new URL(location.href)
+  const requestedPlan = returned.searchParams.get('plan')
+  if (plans.some(p => p.dataset.plan === requestedPlan)) {
+    el('plan').value = requestedPlan
+    pay = requestedPlan !== 'cto'
+  }
+  render()
   const notices = {
     returned: t('Recebemos o retorno do Asaas. A ativação depende da confirmação do pagamento.', 'You are back from Asaas. Activation depends on payment confirmation.', 'Has vuelto de Asaas. La activación depende de la confirmación del pago.'),
     cancelled: t('Checkout cancelado. Você pode escolher outro plano.', 'Checkout cancelled. You can choose another plan.', 'Pago cancelado. Puedes elegir otro plan.'),

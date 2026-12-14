@@ -1,0 +1,133 @@
+/* Extensions to the shared Manrope / sage theme. */
+.immersive-intro .home-plans {
+  font-size:12px;font-weight:600;display:inline-flex;align-items:center;
+  gap:12px;border:1px solid var(--border-hi);border-radius:32px;min-height:48px;padding:10px 18px;
+  background:color-mix(in srgb,var(--bg) 32%,transparent);
+}
+.immersive-intro .home-plans:hover {background:var(--bg-2);border-color:var(--green)}
+.sd-care {overflow:clip;isolation:isolate;border-top:1px solid var(--border);background:radial-gradient(ellipse 55% 75% at 85% 45%,var(--surface),transparent)}
+.sd-care>.wrap {display:grid;grid-template-columns:1fr 1fr;gap:32px 8%;align-items:center}
+.sd-byline,.sd-panel-head,.sd-reading,.sd-reading span,.sd-times,.sd-task,.sd-next,.sd-rates>a:not(.btn-primary),.sd-directory summary,.sd-directory a {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sd-byline {justify-content:start;font-size:21px;font-weight:700;letter-spacing:-.045em;margin-bottom:24px}
+.sd-care h2,.sd-products h2 {font-size:clamp(40px,4.1vw,65px);line-height:1.08;letter-spacing:-.055em;text-wrap:balance}
+.sd-care-intro p {font-size:clamp(16px,1.25vw,20px);margin-top:24px;max-width:55ch}
+.sd-care-demo {position:relative;grid-area:1/2/3;isolation:isolate;min-width:0}
+.sd-care-demo::before {content:"";position:absolute;z-index:-1;inset:-45%;background:repeating-radial-gradient(ellipse at 48% 52%,transparent 0 11px,var(--border) 12px,transparent 13px 21px);mask-image:radial-gradient(ellipse,black 24%,transparent 70%);transform:rotate(-24deg)}
+.sd-monitor {border-radius:26px;padding:clamp(24px,3vw,46px);background:var(--bg-2);border:1px solid var(--border);box-shadow:var(--shadow),inset 0 1px #fff1}
+[data-theme="light"] .sd-monitor {background:#fbfcf4}
+.sd-panel-head {border-bottom:1px solid var(--border);padding-bottom:22px}
+.sd-panel-head strong {font-size:clamp(18px,1.6vw,24px);letter-spacing:-.05em}
+.sd-panel-head span,.sd-reading span {font-size:12px;color:var(--green);font-weight:600}
+.sd-panel-head span {padding:6px 12px;background:var(--green-dim);border-radius:22px}
+.sd-reading,.sd-next,.sd-task {font-size:14px;line-height:1.45;color:var(--text-2)}
+.sd-reading {margin-top:24px;align-items:start}
+.sd-reading span {gap:6px}
+.sd-reading b {display:block;color:var(--text);font-size:36px;font-weight:600;letter-spacing:-.055em}
+.sd-chart {display:block;margin:8px 0;width:100%;color:var(--green)}
+.sd-times {color:var(--text-2);font:400 11px var(--font-mono)}
+.sd-next {border-top:1px solid var(--border);margin:24px 0 6px;padding-top:22px;flex-direction:row-reverse}
+.sd-balance {font-size:30px;letter-spacing:-.045em;font-weight:600;line-height:1.2}
+.sd-balance small {font-size:16px;color:var(--text-2)}
+.sd-meter {margin:16px 0;background:var(--bg-3);border-radius:8px;overflow:hidden}
+.sd-meter i {display:block;background:var(--green);height:7px;width:75%;border-radius:8px}
+.sd-task b {color:var(--text);font-weight:600}
+.sd-task span {color:var(--green)}
+.sd-switch {margin-top:24px;border-radius:32px;padding:4px;display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--border)}
+.sd-switch button {border:none;background:transparent;color:var(--text-2);font-size:13px;font-weight:600;border-radius:30px;padding:12px 5px}
+.sd-switch button[aria-pressed=true] {color:var(--bg);background:var(--green)}
+.sd-rates {border-top:1px solid var(--border);min-width:0}
+.sd-rates>a:not(.btn-primary) {padding:16px 0;border-bottom:1px solid var(--border);line-height:1.4}
+.sd-rates b {font-size:clamp(17px,1.45vw,21px);font-weight:600;letter-spacing:-.035em}
+.sd-rates strong {font-size:16px;text-align:right;font-weight:600;margin-left:auto;white-space:nowrap}
+.sd-rates small {font-size:13px;color:var(--text-2);font-weight:500}
+.sd-rates span small {display:block;margin-top:3px}
+.sd-rates svg {flex:none;color:var(--green)}
+.sd-rates .btn-primary svg {color:inherit}
+.sd-rates a:not(.btn-primary):hover,.offer-overview a:hover {color:var(--green)}
+.sd-rates p {font-size:13px;margin:18px 0 22px}
+#servicos .offer-overview {flex-wrap:wrap;gap:20px 34px;align-items:center}
+.offer-overview a:not(.btn-ghost) {display:inline-flex;gap:10px;align-items:center;font-weight:600;font-size:14px;min-height:42px}
+.offer-overview a:not(.btn-ghost) svg {color:var(--green)}
+.sd-products h2 {margin-bottom:52px}
+.sd-directory {position:relative;min-height:min(47vw,632px)}
+.sd-directory details {width:36%;border-bottom:1px solid var(--border);padding:0 0 2px}
+.sd-directory details:first-child {border-top:1px solid var(--border)}
+.sd-directory summary {list-style:none;cursor:pointer;color:var(--text-2);font-size:clamp(21px,2vw,30px);letter-spacing:-.04em;font-weight:550;padding:14px 0}
+.sd-directory summary::-webkit-details-marker {display:none}
+.sd-directory summary:focus-visible {outline:2px solid var(--green);outline-offset:4px}
+.sd-directory details[open] summary {color:var(--text);font-weight:650}
+.sd-directory details[open] summary svg {transform:rotate(45deg);color:var(--green)}
+.sd-directory summary:hover,.sd-directory a {color:var(--green)}
+.sd-directory details p {font-size:15px;max-width:46ch}
+.sd-directory a {width:fit-content;font-size:14px;font-weight:650;margin:10px 0 20px;min-height:38px}
+.sd-directory figure {margin:0;position:absolute;top:0;right:0;width:58%;height:100%;overflow:hidden;border-radius:22px;display:grid;place-items:center;padding:4%;background:radial-gradient(ellipse at 40% 20%,var(--surface),transparent 65%),var(--bg-2);isolation:isolate;border:1px solid var(--border)}
+.sd-directory figure::before {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--border) 1px,transparent 1px),linear-gradient(var(--border) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(135deg,black,transparent 75%)}
+.sd-directory img {display:block;width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 28px 50px #061f1633}
+.sd-engineering main {background:radial-gradient(ellipse 75% 520px at top,var(--green-dim),transparent)}
+.sd-engineering main>.section:first-child {padding-top:clamp(130px,12vw,185px)!important}
+.sd-engineering-end {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px;padding-block:68px}
+.sd-engineering .stack-layer h4 {font-size:clamp(23px,2.2vw,34px)}
+.sd-engineering .arch-leg p,.sd-engineering .sec-card p,.sd-engineering .stack-layer .why {font-size:15px}
+.sd-engineering .arch-leg b {font-size:17px}
+.sd-engineering .arch-diagram {scrollbar-color:var(--green) var(--bg-2)}
+.sd-engineering #stack {padding-bottom:20px}
+@keyframes sd-line {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sd-stop {from{opacity:0}to{opacity:1}}
+@keyframes sd-product {from{opacity:.25;transform:translateY(8px)}}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-paused) .sd-monitor.is-visible .sd-curve {stroke-dasharray:1;animation:sd-line 1s ease-out both}
+  html:not(.motion-paused) .sd-monitor.is-visible .sd-point {animation:sd-stop .15s .85s both}
+  html:not(.motion-paused) .sd-meter i {transition:width .22s ease-out}
+  html:not(.motion-paused) .sd-directory details[open] img {animation:sd-product .22s ease-out}
+}
+@media(max-width:1100px){
+  .sd-care>.wrap {column-gap:5%}
+  .sd-care h2 {font-size:clamp(35px,4.25vw,48px)}
+  .sd-rates strong small {display:block}
+  .sd-directory {min-height:0}
+  .sd-directory details {width:40%}
+  .sd-directory figure {width:55%;padding:3%}
+}
+@media(max-width:850px) {
+  .sd-care>.wrap {grid-template-columns:1fr;max-width:710px!important}
+  .sd-care-demo {grid-area:auto}
+  .sd-monitor {padding:26px}
+  .sd-rates strong small {display:inline}
+  .sd-products h2 {margin-bottom:32px}
+  .sd-directory details {width:100%}
+  .sd-directory details p {max-width:60ch}
+  .sd-directory figure {position:relative;width:100%;height:auto;aspect-ratio:1.58;margin-bottom:22px;padding:4%;border-radius:15px}
+  .sd-directory img {max-height:49vw}
+  .sd-directory summary {font-size:24px}
+  #servicos .offer-overview {gap:10px 24px}
+  .sd-engineering .arch-diagram {padding:12px}
+}
+@media(max-width:600px){
+  .immersive-intro .hero-btns {flex-wrap:wrap;column-gap:12px;row-gap:6px}
+  .immersive-intro .home-plans {font-size:11px;padding:10px 14px;gap:6px;min-height:45px}
+  .immersive-intro .home-plans svg {width:16px}
+  .immersive-intro .hero-work {flex-basis:100%;justify-content:center;padding:10px 0;font-size:11px}
+  .sd-care-demo:before {inset:-24%}
+  .sd-monitor {padding:18px;border-radius:18px}
+  .sd-switch button {font-size:12px}
+  .sd-times {font-size:10px}
+  .sd-task,.sd-next {font-size:13px}
+  .sd-rates strong {font-size:15px}
+  .sd-rates strong small {display:block}
+  .sd-rates>a:not(.btn-primary) {gap:6px}
+  .sd-rates b {font-size:16px}
+  .sd-rates small {font-size:12px}
+  .sd-rates a:not(.btn-primary) svg {width:16px}
+  .sd-panel-head span {font-size:10px}
+  .sd-products h2 {font-size:35px}
+}
+@media(max-width:370px){
+  .immersive-intro .hero-btns .btn-primary,.immersive-intro .home-plans {padding-inline:10px!important;font-size:10px!important}
+  .sd-rates a:not(.btn-primary) svg {display:none}
+}
+.sd-engineering .sd-compact {display:none}
+@media(max-width:850px) {
+  .sd-engineering .arch-svg:not(.sd-compact) {display:none}
+  .sd-engineering .sd-compact {display:block;min-width:0;max-width:450px;margin:auto}
+  .sd-engineering .sd-compact .sub {font-size:10px}
+}

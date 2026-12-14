@@ -1,6 +1,0 @@
-.care-strip{background:var(--green);color:var(--bg);position:relative;z-index:1}
-.care-strip a{max-width:1450px;margin:auto;padding:36px 6%;display:flex;align-items:center;gap:4%;color:inherit}
-.care-strip span{font-weight:800;white-space:nowrap}
-.care-strip strong{font-weight:600;line-height:1.22;font-size:clamp(1.15rem,2vw,2rem);letter-spacing:-.045em}
-.care-strip svg{flex:none;margin-left:auto;width:32px;height:32px}
-@media(max-width:640px){.care-strip a{display:grid;grid-template-columns:1fr auto;gap:8px 16px}.care-strip strong{grid-column:1}.care-strip svg{grid-column:2;grid-row:1/3}}
