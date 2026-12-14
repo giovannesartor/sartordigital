@@ -95,7 +95,7 @@
   @media(max-width:480px){.page-hero h1{font-size:2rem}}
   </style>
 <link href="assets/studio.css?v=3" rel="stylesheet"/><link href="assets/themes.css?v=3" rel="stylesheet"/>
-<link href="assets/icons.css?v=20261116" rel="stylesheet"/><link href="assets/experience.css?v=20261116-6" rel="stylesheet"/><link href="assets/experience-interior.css?v=20261116-9" rel="stylesheet"/><link rel="stylesheet" href="/assets/care.css"/></head>
+<link href="assets/icons.css?v=20261116" rel="stylesheet"/><link href="assets/experience.css?v=20261116-6" rel="stylesheet"/><link href="assets/experience-interior.css?v=20261116-9" rel="stylesheet"/><link rel="stylesheet" href="/assets/care.css?v=monthly-1"/></head>
 <body class="care-page interior-page experience-interior"><a class="studio-skip" href="#main-content">Pular para o conteúdo</a>
 
 
@@ -120,6 +120,7 @@
 </div>
 </nav>
 <main id="main-content" tabindex="-1" class="care">
+<div id="care-return" role="status" hidden></div>
 <section class="care-intro"><div class="care-wrap">
 <div class="care-copy">
 <div class="care-word"><img src="/assets/signature-mark.svg" width="31" height="31" alt=""/> Sartor Care<span>Desde R$ 149/mês</span></div>
@@ -172,6 +173,11 @@
 <p class="care-note">Valores mensais. O sinal + indica preço inicial. Infraestrutura, licenças e consumo de APIs são cobrados à parte.</p></div>
 <form id="care-form" method="post" autocomplete="off" action="https://api.vexium.pro/care/inquiry">
 <label>Plano<select name="plan"><option value="custom">Diagnóstico ou serviço avulso</option><option value="website">Website Care</option><option value="business">Business Care</option><option value="partner">Technology Partner</option><option value="cto">CTO as a Service</option></select></label>
+<fieldset class="care-cycle" id="cycle" hidden disabled>
+<legend>Como quer contratar?</legend>
+<div><label><input type="radio" name="cycle" value="monthly" required/><span><b>Assinatura mensal</b><small>Renova no crédito</small></span></label>
+<label><input type="radio" name="cycle" value="once" checked/><span><b>Só um mês</b><small>Sem renovação</small></span></label></div>
+</fieldset>
 <div class="care-total" aria-live="polite"><span>Estimativa mensal</span><strong></strong></div>
 <label>Nome completo ou razão social<input autocomplete="name" name="name" required minlength="3" maxlength="100"/></label>
 <label>E-mail<input type="email" name="email" autocomplete="email" required maxlength="200"/></label>
@@ -181,15 +187,17 @@
 <small>Projeto feito por outra equipe? Peça o diagnóstico antes de pagar.</small>
 <label>CPF / CNPJ<input name="document" inputmode="numeric" autocomplete="off" maxlength="18" required pattern="[0-9. /\-]{11,18}"/></label>
 <label>Forma de pagamento<select name="method"><option value="PIX">Pix</option><option value="CREDIT_CARD">Cartão de crédito ou débito</option></select></label>
-<label class="care-check"><input type="checkbox" name="accepted" required/><span>Li as <a href="#terms">condições do serviço</a> e quero pagar o primeiro mês. A renovação exige autorização separada.</span></label>
-<small>Seu CPF ou CNPJ é usado para emitir a fatura no Asaas. Informe os dados do cartão somente lá. Débito sujeito à disponibilidade no Asaas.</small>
+<div class="care-renew" hidden><b>Crédito pelo Asaas</b><p>A primeira cobrança é feita ao concluir a assinatura. Para cancelar, avise pelo portal com 30 dias de antecedência.</p></div>
+<label class="care-check"><input type="checkbox" name="accepted" required/><span>Li as <a href="#terms">condições do serviço</a> e quero pagar só um mês, sem renovação.</span><span id="monthly-consent" hidden>Li as <a href="#terms">condições do serviço</a> e autorizo a cobrança de <b data-renewal-price></b> por mês no cartão de crédito até o cancelamento.</span></label>
+<small id="once-hint">Seu CPF ou CNPJ é usado para emitir a fatura no Asaas. Informe os dados do cartão somente lá. Débito sujeito à disponibilidade no Asaas.</small>
+<small id="monthly-hint" hidden>Informe os dados do cartão apenas na página segura do Asaas.</small>
 </fieldset>
 <button class="care-btn" type="submit">Pedir diagnóstico gratuito</button>
 <button class="care-link" type="button" id="switch" hidden></button>
 <small>A Sartor Digital usa os dados para atender seu pedido pelo Vexium OS.</small>
 <div role="status" tabindex="-1"></div><a href="https://wa.me/5554993031264?text=Ol%C3%A1%21%20Quero%20conversar%20sobre%20o%20Sartor%20Care." class="care-link" id="fallback" hidden>WhatsApp</a>
 </form>
-</div></section><section class="care-wrap care-block care-faq" id="terms"><h2>Condições do serviço</h2><div><details><summary>Como funciona a contratação?</summary><p>Para um projeto da Sartor, escolha um plano de preço fechado e pague o primeiro mês antecipadamente via Pix, crédito ou débito no Asaas. A equipe entra em contato para verificar o acesso e combinar o início. Para projetos de terceiros, solicite o diagnóstico gratuito antes de pagar. A implantação custa a partir de R$ 497.</p></details><details><summary>Como acompanho o trabalho?</summary><p>Enviamos um link privado do Vexium OS. Por lá você abre chamados, aprova propostas, consulta faturas e acompanha as horas do mês, as verificações de disponibilidade, os backups registrados e os relatórios publicados.</p></details><details><summary>O que acontece se eu precisar de mais horas?</summary><p>As horas não acumulam. Horas extras custam R$ 250 cada e exigem aprovação prévia. Novos sistemas, grandes funcionalidades e plantão fora do horário comercial recebem orçamento próprio.</p></details><details><summary>Como funcionam a renovação e o cancelamento?</summary><p>O primeiro pagamento cobre um mês. Para continuar, combine a mensalidade com a equipe pelo portal. Débito exige confirmação a cada fatura. Sem fidelidade, com aviso de 30 dias para cancelar a recorrência.</p></details><details><summary>Meu contrato atual muda?</summary><p>Não. Mantemos as condições contratadas e a garantia técnica de 90 dias dos projetos entregues pela Sartor.</p></details></div></section></main><footer class="footer">
+</div></section><section class="care-wrap care-block care-faq" id="terms"><h2>Condições do serviço</h2><div><details><summary>Como funciona a contratação?</summary><p>Para um projeto da Sartor, escolha o plano e a forma de contratação. Assine no crédito ou pague um único mês por Pix, crédito ou débito no Asaas. A equipe entra em contato para verificar o acesso e combinar o início. Para projetos de terceiros, solicite o diagnóstico gratuito antes de pagar. A implantação custa a partir de R$ 497.</p></details><details><summary>Como acompanho o trabalho?</summary><p>Enviamos um link privado do Vexium OS. Por lá você abre chamados, aprova propostas, consulta faturas e acompanha as horas do mês, as verificações de disponibilidade, os backups registrados e os relatórios publicados.</p></details><details><summary>O que acontece se eu precisar de mais horas?</summary><p>As horas não acumulam. Horas extras custam R$ 250 cada e exigem aprovação prévia. Novos sistemas, grandes funcionalidades e plantão fora do horário comercial recebem orçamento próprio.</p></details><details><summary>Como funcionam a renovação e o cancelamento?</summary><p>A assinatura é mensal e renova automaticamente no cartão de crédito. Para cancelar, abra um chamado no portal ou escreva para contato@sartordigital.online com 30 dias de antecedência. Se escolher só um mês, o pagamento é único, sem renovação.</p></details><details><summary>Meu contrato atual muda?</summary><p>Não. Mantemos as condições contratadas e a garantia técnica de 90 dias dos projetos entregues pela Sartor.</p></details></div></section></main><footer class="footer">
 <div class="wrap">
 <div class="footer-top">
 <div class="footer-brand">
@@ -223,6 +231,6 @@
 </script>
 <script src="assets/site-v2.js?v=signature-2"></script>
 <script src="assets/studio.js?v=icons-20261116"></script><script>document.querySelectorAll('.faq-item').forEach(item=>{const button=item.querySelector('.faq-question');new MutationObserver(()=>button.setAttribute('aria-expanded',String(item.classList.contains('open')))).observe(item,{attributes:true,attributeFilter:['class']});});</script><script>(()=>{const b=document.getElementById('themeToggle');if(!b)return;const sync=()=>{const dark=document.documentElement.dataset.theme==='dark';b.setAttribute('aria-label',dark?'Ativar tema claro':'Ativar tema escuro');b.title=b.getAttribute('aria-label');b.setAttribute('aria-pressed',String(dark));const i=document.getElementById('themeIcon');if(i)i.className=dark?'fas fa-sun':'fas fa-moon';};sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();</script>
-<script src="/assets/care.js"></script>
+<script src="/assets/care.js?v=monthly-1"></script>
 </body>
 </html>

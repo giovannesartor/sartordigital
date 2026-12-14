@@ -95,7 +95,7 @@
   @media(max-width:480px){.page-hero h1{font-size:2rem}}
   </style>
 <link href="../assets/studio.css?v=3" rel="stylesheet"/><link href="../assets/themes.css?v=3" rel="stylesheet"/>
-<link href="../assets/icons.css?v=20261116" rel="stylesheet"/><link href="../assets/experience.css?v=20261116-6" rel="stylesheet"/><link href="../assets/experience-interior.css?v=20261116-9" rel="stylesheet"/><link rel="stylesheet" href="/assets/care.css"/></head>
+<link href="../assets/icons.css?v=20261116" rel="stylesheet"/><link href="../assets/experience.css?v=20261116-6" rel="stylesheet"/><link href="../assets/experience-interior.css?v=20261116-9" rel="stylesheet"/><link rel="stylesheet" href="/assets/care.css?v=monthly-1"/></head>
 <body class="care-page interior-page experience-interior"><a class="studio-skip" href="#main-content">Skip to content</a>
 
 
@@ -120,6 +120,7 @@
 </div>
 </nav>
 <main id="main-content" tabindex="-1" class="care">
+<div id="care-return" role="status" hidden></div>
 <section class="care-intro"><div class="care-wrap">
 <div class="care-copy">
 <div class="care-word"><img src="/assets/signature-mark.svg" width="31" height="31" alt=""/> Sartor Care<span>From R$ 149/month</span></div>
@@ -172,6 +173,11 @@
 <p class="care-note">Monthly rates. A + indicates a starting price. Infrastructure, licences and API usage are separate.</p></div>
 <form id="care-form" method="post" autocomplete="off" action="https://api.vexium.pro/care/inquiry">
 <label>Plan<select name="plan"><option value="custom">Consultation or standalone service</option><option value="website">Website Care</option><option value="business">Business Care</option><option value="partner">Technology Partner</option><option value="cto">CTO as a Service</option></select></label>
+<fieldset class="care-cycle" id="cycle" hidden disabled>
+<legend>Choose your billing option</legend>
+<div><label><input type="radio" name="cycle" value="monthly" required/><span><b>Monthly subscription</b><small>Auto-renews by credit card</small></span></label>
+<label><input type="radio" name="cycle" value="once" checked/><span><b>One month</b><small>No renewal</small></span></label></div>
+</fieldset>
 <div class="care-total" aria-live="polite"><span>Monthly estimate</span><strong></strong></div>
 <label>Full name or company name<input autocomplete="name" name="name" required minlength="3" maxlength="100"/></label>
 <label>E-mail<input type="email" name="email" autocomplete="email" required maxlength="200"/></label>
@@ -181,15 +187,17 @@
 <small>Was your project built by another team? Request a consultation before paying.</small>
 <label>CPF / CNPJ<input name="document" inputmode="numeric" autocomplete="off" maxlength="18" required pattern="[0-9. /\-]{11,18}"/></label>
 <label>Payment method<select name="method"><option value="PIX">Pix</option><option value="CREDIT_CARD">Credit or debit card</option></select></label>
-<label class="care-check"><input type="checkbox" name="accepted" required/><span>I have read the <a href="#terms">service terms</a> and want to pay for the first month. Renewal requires separate authorization.</span></label>
-<small>A Brazilian tax ID is required to issue an Asaas invoice. Only enter your card details there. Debit subject to availability.</small>
+<div class="care-renew" hidden><b>Credit card via Asaas</b><p>The first charge is made at checkout. To cancel, give 30 days’ notice through the portal.</p></div>
+<label class="care-check"><input type="checkbox" name="accepted" required/><span>I have read the <a href="#terms">service terms</a> and want to pay for one month without renewal.</span><span id="monthly-consent" hidden>I accept the <a href="#terms">service terms</a> and authorize a charge of <b data-renewal-price></b> per month to my credit card until cancelled.</span></label>
+<small id="once-hint">A Brazilian tax ID is required to issue an Asaas invoice. Only enter your card details there. Debit subject to availability.</small>
+<small id="monthly-hint" hidden>Only enter your card details on the secure Asaas page.</small>
 </fieldset>
 <button class="care-btn" type="submit">Request a free consultation</button>
 <button class="care-link" type="button" id="switch" hidden></button>
 <small>Sartor Digital uses your information to process your request through Vexium OS.</small>
 <div role="status" tabindex="-1"></div><a href="https://wa.me/5554993031264?text=Hi%21%20I%20would%20like%20to%20discuss%20Sartor%20Care." class="care-link" id="fallback" hidden>WhatsApp</a>
 </form>
-</div></section><section class="care-wrap care-block care-faq" id="terms"><h2>Service terms</h2><div><details><summary>How do I get started?</summary><p>For a Sartor project, choose a fixed-price plan and pay for the first month in advance via Pix, credit or debit on Asaas. We will contact you to verify access and set a start date. For third-party projects, request a free assessment before paying. Setup starts at R$ 497.</p></details><details><summary>How do I follow the work?</summary><p>We send a private Vexium OS link. Open tickets, approve quotes, check invoices and track your monthly hours, uptime checks, recorded backups and published reports.</p></details><details><summary>What if I need more hours?</summary><p>Unused hours do not roll over. Additional hours cost R$ 250 each and require prior approval. New systems, major features and out-of-hours support are quoted separately.</p></details><details><summary>How do renewal and cancellation work?</summary><p>The first payment covers one month. To continue, arrange monthly billing with our team through the portal. Debit requires confirmation on each invoice. No minimum term. Give 30 days’ notice to cancel recurring service.</p></details><details><summary>Will my existing contract change?</summary><p>No. Existing terms and the 90-day technical warranty on projects delivered by Sartor remain unchanged.</p></details></div></section></main><footer class="footer">
+</div></section><section class="care-wrap care-block care-faq" id="terms"><h2>Service terms</h2><div><details><summary>How do I get started?</summary><p>For a Sartor project, choose a plan. Subscribe by credit card or pay once with Pix, credit or debit via Asaas. We will contact you to verify access and set a start date. For third-party projects, request a free assessment before paying. Setup starts at R$ 497.</p></details><details><summary>How do I follow the work?</summary><p>We send a private Vexium OS link. Open tickets, approve quotes, check invoices and track your monthly hours, uptime checks, recorded backups and published reports.</p></details><details><summary>What if I need more hours?</summary><p>Unused hours do not roll over. Additional hours cost R$ 250 each and require prior approval. New systems, major features and out-of-hours support are quoted separately.</p></details><details><summary>How do renewal and cancellation work?</summary><p>A monthly subscription renews automatically on your credit card. To cancel, open a portal ticket or email contato@sartordigital.online with 30 days’ notice. The one-month option is a single payment with no renewal.</p></details><details><summary>Will my existing contract change?</summary><p>No. Existing terms and the 90-day technical warranty on projects delivered by Sartor remain unchanged.</p></details></div></section></main><footer class="footer">
 <div class="wrap">
 <div class="footer-top">
 <div class="footer-brand">
@@ -223,6 +231,6 @@
 </script>
 <script src="../assets/site-v2.js?v=signature-2"></script>
 <script src="../assets/studio.js?v=icons-20261116"></script><script>document.querySelectorAll('.faq-item').forEach(item=>{const button=item.querySelector('.faq-question');new MutationObserver(()=>button.setAttribute('aria-expanded',String(item.classList.contains('open')))).observe(item,{attributes:true,attributeFilter:['class']});});</script><script>(()=>{const b=document.getElementById('themeToggle');if(!b)return;const sync=()=>{const dark=document.documentElement.dataset.theme==='dark';b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');b.title=b.getAttribute('aria-label');b.setAttribute('aria-pressed',String(dark));const i=document.getElementById('themeIcon');if(i)i.className=dark?'fas fa-sun':'fas fa-moon';};sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();</script>
-<script src="/assets/care.js"></script>
+<script src="/assets/care.js?v=monthly-1"></script>
 </body>
 </html>

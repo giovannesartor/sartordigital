@@ -122,3 +122,20 @@
 .care-word span {font:600 14px var(--font-body);color:var(--green);border-left:1px solid var(--border-hi);padding-left:13px;letter-spacing:0}
 .care-check a {text-decoration:underline}
 @media(max-width:400px) {.care-word{gap:8px;font-size:19px}.care-word span{font-size:12px;padding-left:9px}}
+
+/* The two choices remain visible while the customer reviews the price. */
+.care .care-cycle legend {font-weight:600;font-size:14px;margin-bottom:8px}
+.care-cycle>div {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.care .care-cycle label {display:flex;align-items:flex-start;gap:9px;padding:14px 12px;cursor:pointer;border:1px solid var(--border);border-radius:13px}
+.care-cycle label:has(:checked) {background:var(--green-dim);border-color:var(--green)}
+.care-cycle input {flex:0 0 16px;appearance:auto!important;accent-color:var(--green);height:16px;margin-top:3px;padding:0!important}
+.care-cycle b,.care-cycle small {display:block}
+.care-cycle small {margin-top:4px;font-size:12px;font-weight:500}
+.care-cycle label:has(:checked) b,.care-renew b {color:var(--green)}
+.care-renew {padding:14px;background:var(--green-dim);border-radius:12px}
+.care-renew p {font-size:14px;margin-top:4px}
+#care-return {position:fixed;z-index:250;top:96px;left:50%;transform:translateX(-50%);width:min(92%,620px);background:var(--bg-2);box-shadow:var(--shadow);border:1px solid var(--border-hi);border-radius:16px;padding:20px;display:flex;gap:16px;align-items:center}
+#care-return button {border:1px solid var(--border);color:var(--text);font-size:20px;min-width:38px;min-height:38px;border-radius:50%;background:var(--bg);cursor:pointer}
+@media(max-width:510px) {
+ .care .care-cycle label {display:grid;grid-template-columns:auto 1fr;gap:6px;padding:10px 7px;line-height:1.35;font-size:13px}
+}

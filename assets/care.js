@@ -16,6 +16,24 @@
   const selectedExtras = () => extras.filter(e => e.checked)
   const selectedPlan = () => plans.find(p => p.dataset.plan === el('plan').value)
   const base = 'https://api.vexium.pro/care/'
+  const cycle = document.querySelector('#cycle')
+  const monthly = () => pay && el('cycle').value === 'monthly'
+  const estimate = document.querySelector('.care-total span')
+  const estimateLabel = estimate.textContent
+  const term = el('accepted').nextElementSibling
+  function updateCycle(){
+    const recurring = monthly()
+    cycle.hidden = cycle.disabled = !pay
+    el('accepted').checked = false
+    el('method').closest('label').hidden = recurring
+    term.hidden = document.querySelector('#once-hint').hidden = recurring
+    for (const element of form.querySelectorAll('.care-renew,#monthly-consent,#monthly-hint')) element.hidden = !recurring
+    form.querySelector('[data-renewal-price]').textContent = total.textContent
+    estimate.textContent = !pay ? estimateLabel : recurring ? t('Por mês','Per month','Al mes') : t('Pagamento único','One-time payment','Pago único')
+    submit.textContent = !pay ? quote : recurring ? t('Assinar pelo Asaas','Subscribe via Asaas','Suscribirme con Asaas') : t('Pagar pelo Asaas','Pay via Asaas','Pagar con Asaas')
+    id = null
+  }
+  cycle.addEventListener('change',updateCycle)
   let pay = false, busy = false, id = null
   function render(){
     const plan = selectedPlan()
@@ -27,10 +45,10 @@
     total.textContent = amount ? 'R$ ' + amount.toLocaleString(lang) + (from?'+':'') : t('Sob consulta','By quote','A consultar')
     pay = canPay && pay
     mode.hidden = !canPay
-    mode.textContent = pay ? quote : t('Pagar o primeiro mês','Pay for the first month','Pagar el primer mes')
+    mode.textContent = pay ? quote : t('Assinar ou pagar um mês','Subscribe or pay once','Suscribirme o pagar un mes')
     payment.disabled = payment.hidden = !pay
     inquiry.hidden = pay
-    submit.textContent = pay ? t('Ir para o Asaas','Continue to Asaas','Continuar a Asaas') : quote
+    updateCycle()
     if(!pay) {el('accepted').checked=false;el('document').value=''}
     status.textContent = ''
     fallback.hidden = true
@@ -50,13 +68,33 @@
   mode.addEventListener('click',()=>{pay=!pay;render();(pay?el('document'):el('message')).focus()})
   form.addEventListener('input',()=>{id=null})
   render()
+  const returned = new URL(location.href)
+  const notices = {
+    returned: t('Recebemos o retorno do Asaas. A ativação depende da confirmação do pagamento.', 'You are back from Asaas. Activation depends on payment confirmation.', 'Has vuelto de Asaas. La activación depende de la confirmación del pago.'),
+    cancelled: t('Checkout cancelado. Você pode escolher outro plano.', 'Checkout cancelled. You can choose another plan.', 'Pago cancelado. Puedes elegir otro plan.'),
+    expired: t('A sessão expirou. Inicie uma nova contratação.', 'This session expired. Please start again.', 'La sesión caducó. Inicia una nueva contratación.')
+  }
+  const key = returned.searchParams.get('payment')
+  if (Object.hasOwn(notices,key)){
+    const note = document.querySelector('#care-return')
+    const close = document.createElement('button')
+    close.textContent = '×'
+    close.setAttribute('aria-label',t('Fechar','Close','Cerrar'))
+    close.onclick = () => {note.hidden=true}
+    note.textContent = notices[key]
+    note.append(close)
+    note.hidden = false
+    returned.searchParams.delete('payment')
+    history.replaceState(null,'',returned)
+  }
   form.addEventListener('submit',async event=>{
     event.preventDefault()
     if(busy) return
     const checkout=pay
     const data={name:el('name').value.trim(),email:el('email').value.trim(),website:el('website').value,lang,
       plan:el('plan').value,requestId:id ||= crypto.randomUUID()}
-    if(checkout) Object.assign(data,{price:Number(selectedPlan().dataset.price),method:el('method').value,
+    if(checkout) Object.assign(data,{price:Number(selectedPlan().dataset.price),method:monthly()?'CREDIT_CARD':el('method').value,
+      cycle:el('cycle').value,renewalConsent:monthly() && el('accepted').checked,
       document:el('document').value.replace(/[^0-9]/g,''),accepted:el('accepted').checked})
     else Object.assign(data,{message:el('message').value,extras:selectedExtras().map(e=>e.value)})
     const controls=[...form.querySelectorAll('button,input,select,textarea'),...extras]
@@ -74,8 +112,12 @@
         const url=new URL(result.url)
         if(!['https://www.asaas.com','https://asaas.com'].includes(url.origin)) throw new Error('unavailable')
         el('document').value=''
-        status.textContent=t('Abrindo sua fatura…','Opening your invoice…','Abriendo tu factura…')
+        status.textContent=t('Abrindo o Asaas…','Opening Asaas…','Abriendo Asaas…')
         location.assign(url.href)
+        return
+      }
+      if(checkout && result.status==='PROCESSING'){
+        status.textContent=t('Pagamento em análise no Asaas. Aguarde a confirmação.','Payment under review by Asaas. Please wait for confirmation.','Pago en revisión por Asaas. Espera la confirmación.')
         return
       }
       if(checkout?result.status!=='COMPLETED':!result.ok) throw new Error('check')
