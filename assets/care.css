@@ -1,0 +1,124 @@
+.care { position: relative; z-index: 1; font: 500 16px/1.6 var(--font-body) }
+.care-wrap { width:min(88%,1340px); margin:auto }
+.care h1,.care h2,.care h3 {font-family:var(--font-head);font-weight:600;letter-spacing:-.066em;line-height:1.06;text-wrap:balance;color:var(--text);margin:0}
+.care h1 {font-size:clamp(52px,5.85vw,96px)}
+.care h2 {font-size:clamp(38px,4vw,68px);margin-bottom:24px}
+.care h3 {font-size:clamp(23px,2vw,32px);display:inline;letter-spacing:-.045em}
+.care p {font-size:clamp(17px,1.34vw,21px);letter-spacing:-.02em;max-width:64ch;color:var(--text-2);line-height:1.65}
+.care small,.care .care-note {font-size:14px;color:var(--text-2);max-width:88ch;line-height:1.55}
+.care-intro {position:relative;overflow:hidden;background:radial-gradient(ellipse 58% 85% at 90% 44%,#255d41 0%,transparent 80%),radial-gradient(ellipse at 50% 150%,#3c582b,transparent 65%),#0f2018;border-bottom:1px solid var(--border)}
+[data-theme=light] .care-intro {background:radial-gradient(ellipse at 92% 45%,#b3d5ab,transparent 57%),linear-gradient(135deg,#f5f5e9,#d8ebd4)}
+.care-intro:before {content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse 60% 83% at 83% 65%,transparent 0 16px,var(--border) 17px,transparent 18px 25px);mask-image:linear-gradient(110deg,transparent 30%,black);opacity:.62}
+.care-intro .care-wrap,.care-band .care-wrap,.care-faq {position:relative;display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:7%}
+.care-intro .care-wrap {min-height:min(900px,94svh);padding:clamp(156px,12vw,200px) 0 clamp(76px,7vw,115px)}
+.care-word {display:flex;gap:12px;align-items:center;margin-bottom:32px;font-weight:700;letter-spacing:-.04em;font-size:22px}
+.care-copy p {margin:26px 0 36px;max-width:45ch}
+.care-actions {display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.care .care-btn,.care .care-link {display:inline-flex;align-items:center;justify-content:center;gap:15px;background:none;font:700 15px/1.3 var(--font-body);min-height:48px;cursor:pointer;color:var(--text);border:none;letter-spacing:-.015em}
+.care .care-btn {border-radius:80px;background:var(--green);padding:17px 25px;color:var(--bg)}
+.care .care-btn:hover {background:var(--green-2)}
+.care .care-link {text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--border-hi)}
+.care .care-link:hover {text-decoration-color:var(--green)}
+.care :focus-visible {outline:3px solid var(--green);outline-offset:4px}
+.care-window {background:color-mix(in srgb,var(--bg) 84%,transparent);box-shadow:0 46px 90px #04190e33,inset 0 1px #fff2;border:1px solid var(--border);border-radius:26px;padding:clamp(20px,2.4vw,38px);backdrop-filter:blur(20px);min-width:0}
+[data-theme=light] .care-window {background:#fcfff5db;box-shadow:0 40px 80px #35573026}
+.care-bar,.care-timeline div,.care-clock,.care-total {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.care-bar {padding-bottom:18px;border-bottom:1px solid var(--border);font-size:19px;letter-spacing:-.04em}
+.care-bar span,.care-rec {font:500 12px var(--font-mono);color:var(--green);background:var(--green-dim);border-radius:2em;padding:7px 13px;letter-spacing:0}
+.care-chart {padding:24px 0;color:var(--text-2);font-size:14px}
+.care-chart strong {display:block;font-size:52px;font-weight:600;letter-spacing:-.07em;color:var(--text);line-height:1.18}
+.care-chart strong small {font-size:23px;letter-spacing:-.035em}
+.care-chart svg {width:100%;color:var(--green);display:block;margin-top:-18px}
+.care-clock,.care-timeline time {font:400 12px var(--font-mono);color:var(--text-2)}
+.care-timeline div {justify-content:start;border-top:1px solid var(--border);padding:14px 0;font-size:15px}
+.care-timeline div:last-child {padding-bottom:0}
+.care-timeline time {margin-left:auto}
+.care-timeline svg {width:20px;fill:none;stroke:var(--green);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.care-block {padding:clamp(70px,8vw,130px) 0}
+.care-list,.care-extras {margin:42px 0 22px;border-top:1px solid var(--border)}
+.care-choice {display:grid;grid-template-columns:2fr 1fr .9fr auto;gap:32px;align-items:center;padding:36px 2.5%;border-bottom:1px solid var(--border);transition:background .16s}
+.care-choice.selected,.care-choice:hover {background:var(--green-dim)}
+.care-choice p {font-size:15px;margin-top:10px;max-width:46ch}
+.care-rec {display:inline-block;vertical-align:4px;margin-left:12px}
+.care-choice small {display:block}
+.care-choice strong,.care-total strong {font-size:clamp(26px,2.1vw,34px);letter-spacing:-.05em;white-space:nowrap}
+.care-choice:not([data-plan=business]) .care-btn {background:none;color:var(--text);border:1px solid var(--border-hi)}
+.care-choice:not([data-plan=business]) .care-btn:hover {background:var(--bg-3)}
+.care-band {background:var(--bg-2)}
+.care-band .care-wrap,.care-faq {align-items:start}
+.care-extras label {display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border);padding:16px 0;cursor:pointer}
+.care-extras b {margin-left:auto;white-space:nowrap;font-weight:600}
+.care input[type=checkbox] {appearance:auto;width:20px;height:20px;accent-color:var(--green);flex-shrink:0}
+.care form {border-radius:24px;box-shadow:var(--shadow);background:var(--bg);padding:clamp(24px,3vw,48px);min-width:0}
+.care form,.care fieldset,.care form label {display:grid;gap:16px;border:0;margin:0;min-inline-size:0}
+.care form label {gap:6px;font-size:14px;font-weight:600}
+.care input:not([type=checkbox]),.care select,.care textarea {appearance:auto;box-sizing:border-box;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;color:var(--text);width:100%;min-width:0;padding:13px;font:500 16px/1.45 var(--font-body)}
+.care textarea {resize:vertical}
+.care form .care-check {display:flex;gap:10px;align-items:start;font-weight:500}
+.care-check input {margin-top:3px}
+.care fieldset {padding:0}
+.care [hidden],.care [role=status]:empty {display:none!important}
+.care [role=status] {padding:14px;background:var(--green-dim);border-radius:12px}
+.care-total {flex-wrap:wrap}
+.care-total strong {color:var(--green);font-size:25px}
+.care-faq details {border-bottom:1px solid var(--border);padding:20px 0}
+.care summary {cursor:pointer;font-weight:600;font-size:19px}
+.care-faq p {padding-top:16px;font-size:16px}
+@keyframes care-draw {from{stroke-dashoffset:640}to{stroke-dashoffset:0}}
+@keyframes care-show {from{opacity:0}to{opacity:1}}
+@keyframes care-beat {0%,100%{opacity:.12}50%{opacity:.52}}
+@media(prefers-reduced-motion:no-preference) {
+ html:not(.motion-paused) .care-trace {stroke-dasharray:640;animation:care-draw 1.4s ease-out both}
+ html:not(.motion-paused) .care-marker {animation:care-show .2s 1.25s both}
+ html:not(.motion-paused) .care-signal {animation:care-beat 3.2s 1.45s ease-in-out infinite}
+}
+@media(max-width:1060px) {
+ .care-choice {grid-template-columns:1.6fr 1fr auto;gap:16px}
+ .care-choice>div:first-child {grid-column:1/-1}
+ .care-choice p {max-width:none}
+ .care-intro .care-wrap,.care-band .care-wrap,.care-faq {gap:4vw}
+ .care-actions {gap:15px}
+}
+@media(max-width:850px) {
+ .care-intro .care-wrap,.care-band .care-wrap,.care-faq {grid-template-columns:100%;gap:36px}
+ .care-intro .care-wrap {padding:125px 0 58px}
+ .care-wrap {max-width:620px}
+ .care h1 {font-size:clamp(44px,10vw,72px)}
+ .care-copy p {margin:20px 0 24px}
+ .care-word {margin-bottom:24px}
+ .care-actions {gap:6px 18px}
+ .care .care-btn {padding:15px 18px}
+ .care-block {padding:64px 0}
+ .care-faq {gap:0}
+ .care-list,.care-extras {margin-top:28px}
+}
+@media(max-width:570px) {
+ .care-choice {grid-template-columns:1fr auto;padding:26px 12px}
+ .care-choice .care-btn {grid-column:1/-1}
+ .care-choice strong {font-size:23px}
+ .care-choice small {font-size:12px}
+ .care-rec {margin:8px 0 0;display:table}
+ .care-chart strong {font-size:41px}
+ .care-chart svg {margin-top:0}
+ .care-bar {font-size:16px}
+ .care-bar span {font-size:10px;padding:6px 9px}
+ .care-clock {font-size:10px;gap:3px}
+ .care-timeline div,.care-extras label {font-size:14px;gap:8px}
+ .care form {padding:22px 16px}
+ .care form>* {min-width:0}
+ .care-actions .care-btn,.care-actions .care-link {font-size:14px;gap:6px}
+}
+.care h1,.care h2 {letter-spacing:-.052em;word-spacing:.045em}
+#care-form {scroll-margin-top:14px}
+@media(max-width:850px) {
+  :root .care-page .wa-float {display:none!important}
+  :root .care-page .motion-control {position:absolute!important;bottom:auto!important;top:82px!important;left:auto!important;right:6%!important}
+}
+@media(max-width:360px) {
+  .care h1{font-size:38px}
+  .care h3{font-size:21px}
+  :root .care-page .nav-inner {padding:0 1%!important;gap:5px!important}
+}
+.care-word span {font:600 14px var(--font-body);color:var(--green);border-left:1px solid var(--border-hi);padding-left:13px;letter-spacing:0}
+.care-check a {text-decoration:underline}
+@media(max-width:400px) {.care-word{gap:8px;font-size:19px}.care-word span{font-size:12px;padding-left:9px}}

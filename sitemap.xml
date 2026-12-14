@@ -68,32 +68,32 @@
 
   <!-- ============ SUPORTE / SUPPORT / SOPORTE ============ -->
   <url>
-    <loc>https://sartordigital.online/suporte.html</loc>
-    <xhtml:link rel="alternate" hreflang="pt-br" href="https://sartordigital.online/suporte.html"/>
-    <xhtml:link rel="alternate" hreflang="en-us" href="https://sartordigital.online/en/support.html"/>
-    <xhtml:link rel="alternate" hreflang="es-es" href="https://sartordigital.online/es/soporte.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sartordigital.online/suporte.html"/>
-    <lastmod>2026-07-06</lastmod>
+    <loc>https://sartordigital.online/care</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://sartordigital.online/care"/>
+    <xhtml:link rel="alternate" hreflang="en-us" href="https://sartordigital.online/en/care"/>
+    <xhtml:link rel="alternate" hreflang="es-es" href="https://sartordigital.online/es/care"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sartordigital.online/care"/>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sartordigital.online/en/support.html</loc>
-    <xhtml:link rel="alternate" hreflang="pt-br" href="https://sartordigital.online/suporte.html"/>
-    <xhtml:link rel="alternate" hreflang="en-us" href="https://sartordigital.online/en/support.html"/>
-    <xhtml:link rel="alternate" hreflang="es-es" href="https://sartordigital.online/es/soporte.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sartordigital.online/suporte.html"/>
-    <lastmod>2026-07-06</lastmod>
+    <loc>https://sartordigital.online/en/care</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://sartordigital.online/care"/>
+    <xhtml:link rel="alternate" hreflang="en-us" href="https://sartordigital.online/en/care"/>
+    <xhtml:link rel="alternate" hreflang="es-es" href="https://sartordigital.online/es/care"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sartordigital.online/care"/>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sartordigital.online/es/soporte.html</loc>
-    <xhtml:link rel="alternate" hreflang="pt-br" href="https://sartordigital.online/suporte.html"/>
-    <xhtml:link rel="alternate" hreflang="en-us" href="https://sartordigital.online/en/support.html"/>
-    <xhtml:link rel="alternate" hreflang="es-es" href="https://sartordigital.online/es/soporte.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sartordigital.online/suporte.html"/>
-    <lastmod>2026-07-06</lastmod>
+    <loc>https://sartordigital.online/es/care</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://sartordigital.online/care"/>
+    <xhtml:link rel="alternate" hreflang="en-us" href="https://sartordigital.online/en/care"/>
+    <xhtml:link rel="alternate" hreflang="es-es" href="https://sartordigital.online/es/care"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sartordigital.online/care"/>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

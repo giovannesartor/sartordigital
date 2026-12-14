@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sartor Care — Maintenance and support | Sartor Digital</title>
+<meta content="Monitoring, backups, maintenance and development for your site or app from R$ 149 a month." name="description"/>
+<meta content="#F7F8FA" name="theme-color"/>
+<link href="https://sartordigital.online/en/care" rel="canonical"/>
+<link href="https://sartordigital.online/care" hreflang="pt-br" rel="alternate"/>
+<link href="https://sartordigital.online/en/care" hreflang="en-us" rel="alternate"/>
+<link href="https://sartordigital.online/es/care" hreflang="es-es" rel="alternate"/>
+<meta content="Sartor Care — Sartor Digital" property="og:title"/>
+<meta content="Monitoring, backups, maintenance and development for your site or app from R$ 149 a month." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://sartordigital.online/en/care" property="og:url"/>
+<meta content="https://sartordigital.online/en/og-image.png" property="og:image"/>
+<link href="../assets/signature-mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Sartor Care", "description": "Monitoring, backups, maintenance and development for your site or app from R$ 149 a month.", "provider": {"@type": "Organization", "name": "Sartor Digital"}, "offers": [{"@type": "Offer", "name": "Website Care", "priceCurrency": "BRL", "price": 149, "url": "https://sartordigital.online/en/care#plans"}, {"@type": "Offer", "name": "Business Care", "priceCurrency": "BRL", "price": 397, "url": "https://sartordigital.online/en/care#plans"}, {"@type": "Offer", "name": "Technology Partner", "priceCurrency": "BRL", "price": 897, "url": "https://sartordigital.online/en/care#plans"}]}</script>
+<style>
+  :root{--bg:#F7F8FA;--bg-2:#FFFFFF;--bg-3:#EFF1F5;--card:rgba(0,0,0,0.02);--card-hover:rgba(0,0,0,0.04);--border:rgba(0,0,0,0.09);--border-hi:rgba(5,150,105,0.35);--green:#059669;--green-dim:rgba(5,150,105,0.08);--accent-line:rgba(5,150,105,0.5);--text:#0A0A14;--text-2:#4B5563;--text-3:#9CA3AF;--shadow-sm:0 1px 2px rgba(0,0,0,0.06);--shadow-md:0 4px 16px rgba(0,0,0,0.07);--shadow-lg:0 16px 48px rgba(0,0,0,0.10);--radius-sm:8px;--radius:14px;--radius-lg:20px;--radius-xl:26px;--font-head:'Space Grotesk',sans-serif;--font-body:'Inter',sans-serif;--font-mono:'JetBrains Mono',monospace;--ease:cubic-bezier(0.4,0,0.2,1)}
+  [data-theme="dark"]{--bg:#09090E;--bg-2:#0E0E16;--bg-3:#15151F;--card:rgba(255,255,255,0.022);--card-hover:rgba(255,255,255,0.045);--border:rgba(255,255,255,0.075);--border-hi:rgba(52,211,153,0.28);--green:#34D399;--green-dim:rgba(52,211,153,0.09);--accent-line:rgba(52,211,153,0.45);--text:#F1F5F9;--text-2:#98A2B3;--text-3:#5B6472;--shadow-sm:0 1px 2px rgba(0,0,0,0.4);--shadow-md:0 4px 16px rgba(0,0,0,0.45);--shadow-lg:0 16px 48px rgba(0,0,0,0.55)}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;line-height:1.6}
+  a{text-decoration:none;color:inherit}img{max-width:100%}
+  ::selection{background:var(--green-dim);color:var(--green)}
+  .bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;opacity:.5;-webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 20%,transparent 75%)}
+  .bg-halo{position:fixed;top:-320px;left:50%;transform:translateX(-50%);width:900px;height:600px;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,var(--green-dim),transparent 60%);opacity:.9}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  .scroll-bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:9999}
+  .scroll-fill{height:100%;width:0%;background:var(--green);transition:width .1s linear}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:200;transition:all .3s var(--ease);padding:0 24px}
+  .nav.scrolled{background:rgba(9,9,14,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+  [data-theme="light"] .nav.scrolled{background:rgba(247,248,250,.85)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;max-width:1120px;margin:0 auto}
+  .nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-size:1.02rem;font-weight:600;letter-spacing:-.02em;color:var(--text)}
+  .logo-mark{width:30px;height:30px;flex-shrink:0}
+  .nav-links{display:flex;align-items:center;gap:1px}
+  .nav-links a{font-size:.86rem;font-weight:500;color:var(--text-2);padding:7px 13px;border-radius:var(--radius-sm);transition:all .2s}
+  .nav-links a:hover{color:var(--text);background:var(--card-hover)}
+  .nav-links a.active{color:var(--green)}
+  .nav-actions{display:flex;align-items:center;gap:8px}
+  .lang-pill{display:flex;align-items:center;gap:1px;background:var(--bg-3);border:1px solid var(--border);border-radius:100px;padding:3px}
+  .lang-btn{background:none;border:none;cursor:pointer;font-family:var(--font-body);font-size:.7rem;font-weight:700;color:var(--text-3);padding:4px 9px;border-radius:100px;transition:all .2s}
+  .lang-btn.active{background:var(--bg-2);color:var(--text);box-shadow:var(--shadow-sm)}
+  .lang-btn:hover:not(.active){color:var(--text-2)}
+  .theme-toggle{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-sm);width:34px;height:34px;cursor:pointer;color:var(--text-2);transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:.82rem}
+  .theme-toggle:hover{border-color:var(--border-hi);color:var(--green)}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#04120C;padding:9px 18px;border-radius:var(--radius-sm);font-weight:600;font-size:.8rem;transition:all .2s;font-family:var(--font-body)}
+  .nav-cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+  .mob-toggle{display:none;background:var(--bg-2);border:1px solid var(--border);width:36px;height:36px;border-radius:var(--radius-sm);cursor:pointer;color:var(--text);font-size:.9rem;align-items:center;justify-content:center}
+  .nav-open .nav-links{display:flex;flex-direction:column;position:absolute;top:66px;left:0;right:0;background:var(--bg-2);border-bottom:1px solid var(--border);padding:8px 24px;z-index:100;box-shadow:var(--shadow-md)}
+  .nav-open .nav-links a{padding:12px 8px;border-bottom:1px solid var(--border);font-size:.95rem}
+  .nav-open .nav-links a:last-child{border-bottom:none}
+  .btn-primary{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#04120C;font-weight:600;font-size:.92rem;padding:13px 26px;border-radius:var(--radius);cursor:pointer;border:none;transition:all .2s;font-family:var(--font-body)}
+  .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .btn-ghost{display:inline-flex;align-items:center;gap:9px;background:var(--bg-2);color:var(--text);font-weight:500;font-size:.9rem;padding:12px 24px;border-radius:var(--radius);cursor:pointer;border:1px solid var(--border);transition:all .2s;font-family:var(--font-body)}
+  .btn-ghost:hover{border-color:var(--border-hi);color:var(--green);transform:translateY(-1px)}
+  .section{padding:88px 0;position:relative;z-index:1}
+  .sec-divider{border:none;border-top:1px solid var(--border);margin:0}
+  .section-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.72rem;font-weight:500;color:var(--green);margin-bottom:16px;letter-spacing:.02em}
+  .section-tag::before{content:'';width:18px;height:1px;background:var(--accent-line)}
+  .section-head.center .section-tag{justify-content:center}
+  .section-title{font-family:var(--font-head);font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:600;letter-spacing:-.04em;line-height:1.1;color:var(--text);margin-bottom:14px}
+  .section-sub{font-size:1rem;color:var(--text-2);line-height:1.7;max-width:600px}
+  .section-head{margin-bottom:48px}.section-head.center{text-align:center}.section-head.center .section-sub{margin:0 auto}
+  .g-card{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-lg);transition:all .28s var(--ease);position:relative;overflow:hidden}
+  [data-theme="dark"] .g-card{background:var(--card)}
+  .g-card:hover{border-color:var(--border-hi);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+  .footer{border-top:1px solid var(--border);padding:56px 0 32px;background:var(--bg-2)}
+  .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+  .footer-brand .nav-logo{margin-bottom:14px}
+  .footer-brand p{font-size:.84rem;color:var(--text-2);line-height:1.6;max-width:280px}
+  .footer-col h5{font-family:var(--font-mono);font-size:.7rem;color:var(--text-3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+  .footer-col a{display:block;font-size:.84rem;color:var(--text-2);padding:5px 0;transition:color .2s}
+  .footer-col a:hover{color:var(--green)}
+  .footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:24px;border-top:1px solid var(--border)}
+  .footer-copy{font-size:.76rem;color:var(--text-3)}
+  .footer-socials{display:flex;gap:9px}
+  .f-social{width:34px;height:34px;border-radius:var(--radius-sm);background:var(--bg-3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-2);transition:all .2s;font-size:.85rem}
+  .f-social:hover{border-color:var(--border-hi);color:var(--green)}
+  .wa-float{position:fixed;bottom:24px;right:24px;z-index:100;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 6px 20px rgba(37,211,102,.35);cursor:pointer;transition:all .2s}
+  .wa-float:hover{transform:scale(1.06)}
+  .fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade-in{opacity:1;transform:none}}
+  @media(max-width:1024px){.plans-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto}.footer-top{grid-template-columns:1fr 1fr}}
+  @media(max-width:768px){.nav-links{display:none}.mob-toggle{display:flex}.nav-cta{display:none}.footer-top{grid-template-columns:1fr}.cta-card{padding:44px 22px}.page-hero{padding:120px 0 56px}}
+  @media(max-width:480px){.page-hero h1{font-size:2rem}}
+  </style>
+<link href="../assets/studio.css?v=3" rel="stylesheet"/><link href="../assets/themes.css?v=3" rel="stylesheet"/>
+<link href="../assets/icons.css?v=20261116" rel="stylesheet"/><link href="../assets/experience.css?v=20261116-6" rel="stylesheet"/><link href="../assets/experience-interior.css?v=20261116-9" rel="stylesheet"/><link rel="stylesheet" href="/assets/care.css"/></head>
+<body class="care-page interior-page experience-interior"><a class="studio-skip" href="#main-content">Skip to content</a>
+
+
+<div class="scroll-bar"><div class="scroll-fill" id="scrollFill"></div></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="index.html"><img alt="" class="logo-mark" height="34" src="../assets/signature-mark.svg" width="34"/> Sartor Digital</a>
+<div class="nav-links">
+<a href="services.html">Services</a>
+<a href="index.html#arquitetura">Architecture</a>
+<a href="index.html#stack">Stack</a>
+<a href="index.html#cases">Cases</a>
+<a href="index.html#processo">Process</a>
+<a class="active" href="/en/care">Sartor Care</a>
+</div>
+<div class="nav-actions">
+<div class="lang-pill"><a class="lang-btn" href="/care">PT</a><a class="lang-btn active" href="/en/care">EN</a><a class="lang-btn" href="/es/care">ES</a></div>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle"><i aria-hidden="true" class="fas fa-moon" id="themeIcon"></i><svg aria-hidden="true" class="sd-icon sd-theme-sun" data-icon="sun" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><svg aria-hidden="true" class="sd-icon sd-theme-moon" data-icon="moon" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"></path></svg></button>
+<a class="nav-cta" href="https://calendly.com/giovannesartor" rel="noopener" target="_blank"><i class="far fa-calendar-check"></i> Book a call</a>
+<button aria-label="Menu" class="mob-toggle" id="mobToggle"><svg aria-hidden="true" class="sd-icon" data-icon="menu" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+</div>
+</div>
+</nav>
+<main id="main-content" tabindex="-1" class="care">
+<section class="care-intro"><div class="care-wrap">
+<div class="care-copy">
+<div class="care-word"><img src="/assets/signature-mark.svg" width="31" height="31" alt=""/> Sartor Care<span>From R$ 149/month</span></div>
+<h1>Your technology in good hands.</h1>
+<p>We monitor your site, manage backups and fix issues. Follow each delivery in your client portal.</p>
+<div class="care-actions"><a href="#plans" class="care-btn">View plans <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="#care-form" class="care-link" data-diagnose>Free consultation</a></div>
+</div>
+<div class="care-window">
+<div class="care-bar"><b>Client portal</b><span>Demo</span></div>
+<div class="care-chart">
+<div>Response time</div>
+<strong>128 <small>ms</small></strong>
+<svg role="img" aria-label="Sample latency throughout the day" viewBox="0 0 510 130">
+<defs><linearGradient id="wave" x1="0" x2="0" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+<path id="latency" d="M0 94C23 94 27 68 52 68S81 94 110 94S150 34 181 34S205 65 230 65S257 52 275 52S298 83 322 83S370 11 399 11S433 65 458 65S480 42 498 42"/></defs>
+<path stroke="currentColor" stroke-opacity=".16" stroke-dasharray="3 5" d="M0 12H510M0 46H510M0 80H510M0 114H510"/>
+<path d="M0 94C23 94 27 68 52 68S81 94 110 94S150 34 181 34S205 65 230 65S257 52 275 52S298 83 322 83S370 11 399 11S433 65 458 65S480 42 498 42V130H0Z" fill="url(#wave)"/>
+<use href="#latency" fill="none" stroke="currentColor" stroke-width="3" class="care-trace"/>
+<g class="care-marker" fill="currentColor"><circle cx="498" cy="42" r="5"/><circle class="care-signal" cx="498" cy="42" r="12" opacity=".28"/></g>
+</svg>
+<div class="care-clock"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div>
+<div class="care-timeline"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg>Backup complete<time>03:00</time></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6"/></svg>Ticket resolved<time>09:42</time></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Update deployed<time>14:18</time></div></div></div>
+</div></section>
+<section class="care-wrap care-block" id="plans">
+<h2>Choose your level of support.</h2>
+<p>Every plan includes 24/7 automated monitoring, daily backups, security updates, support tickets and monthly reports through Vexium OS.</p>
+<div class="care-list"><article class="care-choice" data-plan="website" data-price="149">
+<div><h3>Website Care</h3><p>Preventive care for one site. No development hours.</p></div>
+<div><b>Preventive</b><small>Reply within 48 h</small></div>
+<div><strong>R$ 149</strong><small>/month</small></div>
+<a class="care-btn" href="#care-form" aria-label="Choose Website Care">Choose <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a></article><article class="care-choice" data-plan="business" data-price="397">
+<div><h3>Business Care</h3><span class="care-rec">Recommended</span><p>Small fixes and changes to content or layout.</p></div>
+<div><b>2 h per month</b><small>Reply within 8 h</small></div>
+<div><strong>R$ 397</strong><small>/month</small></div>
+<a class="care-btn" href="#care-form" aria-label="Choose Business Care">Choose <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a></article><article class="care-choice" data-plan="partner" data-price="897">
+<div><h3>Technology Partner</h3><p>Product improvements, automation, integrations and consulting.</p></div>
+<div><b>4 h per month</b><small>Reply within 4 h</small></div>
+<div><strong>R$ 897</strong><small>/month</small></div>
+<a class="care-btn" href="#care-form" aria-label="Choose Technology Partner">Choose <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a></article><article class="care-choice" data-plan="cto" data-price="2490">
+<div><h3>CTO as a Service</h3><p>Strategy, architecture and vendor management. Development quoted separately.</p></div>
+<div><b>8 h per month</b><small>Reply within 2 h</small></div>
+<div><small>From</small><strong>R$ 2,490</strong><small>/month</small></div>
+<a class="care-btn" href="#care-form" aria-label="Choose CTO as a Service">Choose <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg></a></article></div>
+<p class="care-note">First response times are measured in Brasília business hours. One website or system per plan. Prices in Brazilian reais.</p>
+</section>
+<section id="contact" class="care-band"><div class="care-wrap care-block">
+<div><h2>Build your plan.</h2>
+<p>Add services or ask for a quote for individual items.</p>
+<div class="care-extras"><label><input type="checkbox" name="extras" value="hosting" data-price="79"/><span>Managed hosting</span><b>R$ 79+</b></label><label><input type="checkbox" name="extras" value="monitor" data-price="69"/><span>System monitoring</span><b>R$ 69+</b></label><label><input type="checkbox" name="extras" value="dns" data-price="39"/><span>Domain and DNS management</span><b>R$ 39</b></label><label><input type="checkbox" name="extras" value="automation" data-price="149"/><span>Automation maintenance</span><b>R$ 149+</b></label><label><input type="checkbox" name="extras" value="ai" data-price="249"/><span>AI agent maintenance</span><b>R$ 249+</b></label><label><input type="checkbox" name="extras" value="cloud" data-price="349"/><span>Cloud management</span><b>R$ 349+</b></label><label><input type="checkbox" name="extras" value="seo" data-price="349"/><span>Technical SEO</span><b>R$ 349+</b></label><label><input type="checkbox" name="extras" value="hours" data-price="897"/><span>5 development hours</span><b>R$ 897</b></label></div>
+<p class="care-note">Monthly rates. A + indicates a starting price. Infrastructure, licences and API usage are separate.</p></div>
+<form id="care-form" method="post" autocomplete="off" action="https://api.vexium.pro/care/inquiry">
+<label>Plan<select name="plan"><option value="custom">Consultation or standalone service</option><option value="website">Website Care</option><option value="business">Business Care</option><option value="partner">Technology Partner</option><option value="cto">CTO as a Service</option></select></label>
+<div class="care-total" aria-live="polite"><span>Monthly estimate</span><strong></strong></div>
+<label>Full name or company name<input autocomplete="name" name="name" required minlength="3" maxlength="100"/></label>
+<label>E-mail<input type="email" name="email" autocomplete="email" required maxlength="200"/></label>
+<input hidden name="website" autocomplete="off" tabindex="-1"/>
+<div id="inquiry"><label>How can we help? (optional)<textarea name="message" rows="3" maxlength="1200"></textarea></label></div>
+<fieldset id="payment" disabled hidden>
+<small>Was your project built by another team? Request a consultation before paying.</small>
+<label>CPF / CNPJ<input name="document" inputmode="numeric" autocomplete="off" maxlength="18" required pattern="[0-9. /\-]{11,18}"/></label>
+<label>Payment method<select name="method"><option value="PIX">Pix</option><option value="CREDIT_CARD">Credit or debit card</option></select></label>
+<label class="care-check"><input type="checkbox" name="accepted" required/><span>I have read the <a href="#terms">service terms</a> and want to pay for the first month. Renewal requires separate authorization.</span></label>
+<small>A Brazilian tax ID is required to issue an Asaas invoice. Only enter your card details there. Debit subject to availability.</small>
+</fieldset>
+<button class="care-btn" type="submit">Request a free consultation</button>
+<button class="care-link" type="button" id="switch" hidden></button>
+<small>Sartor Digital uses your information to process your request through Vexium OS.</small>
+<div role="status" tabindex="-1"></div><a href="https://wa.me/5554993031264?text=Hi%21%20I%20would%20like%20to%20discuss%20Sartor%20Care." class="care-link" id="fallback" hidden>WhatsApp</a>
+</form>
+</div></section><section class="care-wrap care-block care-faq" id="terms"><h2>Service terms</h2><div><details><summary>How do I get started?</summary><p>For a Sartor project, choose a fixed-price plan and pay for the first month in advance via Pix, credit or debit on Asaas. We will contact you to verify access and set a start date. For third-party projects, request a free assessment before paying. Setup starts at R$ 497.</p></details><details><summary>How do I follow the work?</summary><p>We send a private Vexium OS link. Open tickets, approve quotes, check invoices and track your monthly hours, uptime checks, recorded backups and published reports.</p></details><details><summary>What if I need more hours?</summary><p>Unused hours do not roll over. Additional hours cost R$ 250 each and require prior approval. New systems, major features and out-of-hours support are quoted separately.</p></details><details><summary>How do renewal and cancellation work?</summary><p>The first payment covers one month. To continue, arrange monthly billing with our team through the portal. Debit requires confirmation on each invoice. No minimum term. Give 30 days’ notice to cancel recurring service.</p></details><details><summary>Will my existing contract change?</summary><p>No. Existing terms and the 90-day technical warranty on projects delivered by Sartor remain unchanged.</p></details></div></section></main><footer class="footer">
+<div class="wrap">
+<div class="footer-top">
+<div class="footer-brand">
+<a class="nav-logo" href="index.html"><img alt="" class="logo-mark" height="34" src="../assets/signature-mark.svg" width="34"/> Sartor Digital</a>
+<p>Custom software engineering and applied AI. 100% remote — serving Brazil and the world, in Portuguese, English and Spanish.</p>
+</div>
+<div class="footer-col"><h5>Company</h5><a href="#plans">Sartor Care</a><a href="index.html#servicos">Services</a><a href="index.html#cases">Cases</a><a href="index.html#sobre">About</a><a href="index.html#processo">Process</a></div>
+<div class="footer-col"><h5>Technical</h5><a href="index.html#arquitetura">Architecture</a><a href="index.html#stack">Stack</a><a href="index.html#seguranca">Security &amp; privacy</a><a href="services.html">Services</a></div>
+<div class="footer-col"><h5>Contact</h5><a href="https://calendly.com/giovannesartor" rel="noopener" target="_blank">Book a call</a><a href="https://wa.me/5554993031264" rel="noopener" target="_blank">WhatsApp</a><a href="mailto:contato@sartordigital.online">E-mail</a></div>
+</div>
+<div class="footer-bottom">
+<p class="footer-copy">© 2026 Sartor Digital · A brand operated by AGS Consultoria e Participações Ltda. · Brazilian CNPJ 69.350.813/0001-08. All rights reserved.</p>
+<div class="footer-socials">
+<a aria-label="Instagram" class="f-social" href="https://www.instagram.com/sartordigital" rel="noopener" target="_blank"><i class="fab fa-instagram"></i></a>
+<a aria-label="LinkedIn" class="f-social" href="https://www.linkedin.com/in/giovannesartor/" rel="noopener" target="_blank"><i class="fab fa-linkedin"></i></a>
+<a aria-label="WhatsApp" class="f-social" href="https://wa.me/5554993031264" rel="noopener" target="_blank"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+</div>
+</footer>
+<a aria-label="WhatsApp" class="wa-float" href="https://wa.me/5554993031264?text=Hi%21%20I%20would%20like%20to%20discuss%20Sartor%20Care." rel="noopener" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<script>
+  window.addEventListener('scroll',()=>{const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;document.getElementById('scrollFill').style.width=Math.min(pct,100)+'%';document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);});
+  const html=document.documentElement,btn=document.getElementById('themeToggle'),icon=document.getElementById('themeIcon'),saved=localStorage.getItem('sd-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+  html.setAttribute('data-theme',saved);icon.className=saved==='dark'?'fas fa-sun':'fas fa-moon';
+  btn.addEventListener('click',()=>{const next=html.getAttribute('data-theme')==='dark'?'light':'dark';html.setAttribute('data-theme',next);icon.className=next==='dark'?'fas fa-sun':'fas fa-moon';localStorage.setItem('sd-theme',next);});
+  const obs=new IntersectionObserver((es)=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),Math.min(i*60,300));obs.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+  document.querySelectorAll('.faq-question').forEach(b=>{b.addEventListener('click',()=>{const item=b.parentElement,ans=item.querySelector('.faq-answer'),was=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-answer').style.maxHeight=null;});if(!was){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px';}});});
+  const mobBtn=document.getElementById('mobToggle'),navEl=document.getElementById('nav');mobBtn.addEventListener('click',()=>navEl.classList.toggle('nav-open'));document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>navEl.classList.remove('nav-open')));
+</script>
+<script src="../assets/site-v2.js?v=signature-2"></script>
+<script src="../assets/studio.js?v=icons-20261116"></script><script>document.querySelectorAll('.faq-item').forEach(item=>{const button=item.querySelector('.faq-question');new MutationObserver(()=>button.setAttribute('aria-expanded',String(item.classList.contains('open')))).observe(item,{attributes:true,attributeFilter:['class']});});</script><script>(()=>{const b=document.getElementById('themeToggle');if(!b)return;const sync=()=>{const dark=document.documentElement.dataset.theme==='dark';b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');b.title=b.getAttribute('aria-label');b.setAttribute('aria-pressed',String(dark));const i=document.getElementById('themeIcon');if(i)i.className=dark?'fas fa-sun':'fas fa-moon';};sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();</script>
+<script src="/assets/care.js"></script>
+</body>
+</html>
