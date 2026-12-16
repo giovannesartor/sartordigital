@@ -1,0 +1,216 @@
+/* Services and engineering share the home page's type, contrast and control sizes. */
+:is(.services-page,.sd-engineering) main {
+  --tech-space:clamp(64px,7.2vw,128px);
+  --tech-body:clamp(16px,1.23vw,21px);
+  background:radial-gradient(ellipse 52vw 430px at 77% 265px,var(--aura),transparent);
+}
+:is(.services-page,.sd-engineering) main :is(h1,h2,h3,h4) {
+  color:var(--ink);
+  font-weight:520;
+  text-wrap:balance;
+  line-height:1.04;
+  letter-spacing:-.064em;
+}
+:is(.services-page,.sd-engineering) main h1 {font-size:clamp(42px,5.3vw,100px);letter-spacing:-.074em}
+:is(.services-page,.sd-engineering) main h2 {font-size:clamp(35px,4vw,76px)}
+:is(.services-page,.sd-engineering) main :is(h3,h4) {font-size:clamp(22px,1.98vw,36px);letter-spacing:-.043em;line-height:1.14}
+:is(.services-page,.sd-engineering) main :is(p,.why,.arch-leg span,.faq-answer-inner) {
+  font-size:var(--tech-body);
+  font-weight:410;
+  color:var(--muted);
+  line-height:1.58;
+  max-width:58ch;
+}
+:is(.services-page,.sd-engineering) main :is(.section-tag,.eyebrow) {
+  color:var(--accent);
+  font-weight:550;
+  font-size:clamp(16px,1.32vw,23px);
+  margin-bottom:22px;
+}
+:is(.services-page,.sd-engineering) main .section-tag::first-letter{text-transform:uppercase}
+:is(.services-page,.sd-engineering) main :is(.hero-btns,.sd-engineering-end,.cta-btns) {display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap}
+:is(.services-page,.sd-engineering) main :is(.btn-ghost,.btn-primary) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  font-size:16px;
+  line-height:1.24;
+  letter-spacing:-.022em;
+  font-weight:540;
+  min-height:52px;
+  text-align:center;
+}
+:is(.services-page,.sd-engineering) main .btn-primary {color:var(--on);background:var(--accent);padding:13px 23px;border-radius:36px}
+:is(.services-page,.sd-engineering) main .btn-ghost svg {color:var(--accent)}
+:is(.services-page,.sd-engineering) main :is(.btn-primary,.btn-ghost) svg {width:20px;height:20px;flex:none}
+:is(.services-page,.sd-engineering) main i {display:none}
+:is(.services-page,.sd-engineering) main .tech-figure {
+  display:block;
+  width:100%;
+  height:auto;
+  grid-area:1/2/6;
+  align-self:center;
+  fill:none;
+  stroke:none;
+  pointer-events:none;
+}
+:is(.services-page,.sd-engineering) main .tech-illustrated {
+  display:grid;
+  grid-template-columns:minmax(0,58fr) minmax(0,42fr);
+  align-content:center;
+}
+:is(.services-page,.sd-engineering) main .tech-illustrated > :not(svg) {grid-column:1}
+.services-page main .ei-hero,.sd-engineering main #stack .section-head {padding-block:clamp(44px,5.6vw,100px)}
+.services-page main .ei-hero {overflow:clip}
+.services-page main .ei-hero h1 em {font-style:normal}
+.services-page main .ei-hero p,.sd-engineering main #stack .section-sub {margin-top:25px;max-width:min(92%,50ch)}
+.services-page main :is(.hero-btns,.cta-btns,.svc-detail-footer) {margin-top:31px}
+
+/* Small diagrams double as an index into each service. */
+.services-page main .ei-service-nav {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  width:min(89%,1660px);
+  margin:auto;
+  border-block:1px solid var(--rule);
+  gap:2.8vw;
+}
+.services-page main .ei-service-nav a {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:18px 0;
+  font-size:clamp(18px,1.6vw,30px);
+  letter-spacing:-.04em;
+  font-weight:510;
+  line-height:1.14;
+  text-wrap:balance;
+}
+.services-page main .ei-nav-art {width:30%;flex:none}
+.services-page main :is(.ei-nav-art,.ei-solution-art) svg {width:100%;height:auto;display:block;stroke:none;fill:none;color:var(--accent)}
+.services-page main :is(.ei-node,.ei-platform-back,.ei-ring) {fill:var(--panel);stroke:var(--accent);stroke-width:1.6}
+.services-page main .ei-ring {fill:none;stroke:var(--muted);opacity:.5}
+.services-page main .ei-skeleton {fill:var(--rule)}
+.services-page main .ei-core {fill:var(--accent)}
+.services-page main .ei-core rect + path {fill:var(--on)}
+.services-page main .ei-core path[stroke] {fill:none;stroke:var(--on);stroke-width:4}
+.services-page main .ei-nav-art .ei-flow {stroke-width:4}
+.services-page main .ei-nav-art .ei-node {stroke-width:3}
+.services-page main .ei-solution {
+  display:grid;
+  grid-template-columns:43fr 49fr;
+  gap:0 8%;
+  align-items:center;
+  padding-block:var(--tech-space);
+  border-bottom:1px solid var(--rule);
+}
+.services-page main .ei-solution-details {grid-area:1/2/3}
+.services-page main .ei-solution-art {border-radius:18px;background:radial-gradient(ellipse at 50% 50%,var(--aura),transparent 80%),var(--panel);margin-bottom:30px}
+.services-page main .ei-solution-art svg {height:clamp(245px,21vw,360px);width:100%}
+.services-page main .svc-detail-sub {margin:26px 0 14px;font-size:clamp(20px,1.56vw,29px);line-height:1.26;letter-spacing:-.04em}
+.services-page main .offer-start {align-self:start;margin-top:32px;border-top:1px solid var(--rule);padding-top:24px}
+.services-page main :is(.offer-start h3,.offer-includes) {font-size:clamp(20px,1.5vw,26px);margin-bottom:12px}
+.services-page main .offer-start p {font-size:clamp(16px,1.1vw,18px)}
+.services-page main .svc-features-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:0 20px}
+.services-page main .svc-feature {display:flex;align-items:start;font-size:clamp(15px,1.09vw,19px);line-height:1.4;color:var(--muted);border-top:1px solid var(--rule);padding-block:13px;gap:9px}
+.services-page main .svc-feature .sd-icon {color:var(--accent);margin-top:.18em}
+.services-page main .capability-note,.services-page main .ei-faq-layout {padding-block:var(--tech-space)}
+.services-page main .capability-note .section-head,.services-page main .ei-faq-layout,.sd-engineering main #seguranca .wrap {
+  display:grid;grid-template-columns:43fr 49fr;gap:32px 8%;
+}
+.services-page main .capability-note h2 {font-size:clamp(30px,3vw,55px)}
+.services-page main #lista+.section,.sd-engineering main #seguranca {background:var(--panel)}
+.services-page main .faq-item {border-top:1px solid var(--rule)}
+.services-page main .faq-question {
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  text-align:left;font-size:clamp(18px,1.45vw,24px);padding:22px 0;line-height:1.24;letter-spacing:-.035em;
+}
+.services-page main .faq-question svg {color:var(--accent)}
+.services-page main .faq-question[aria-expanded=true] svg {transform:rotate(180deg)}
+.services-page main .faq-answer-inner {padding-bottom:24px}
+.services-page main .ei-contact {padding-block:var(--tech-space)}
+.services-page main .ei-contact p,.services-page main .ei-faq-layout p,.sd-engineering main #seguranca .section-sub {margin-top:24px}
+
+/* Architecture and technology stack. */
+.sd-engineering main #arquitetura,.sd-engineering main #seguranca {padding-block:var(--tech-space)}
+.sd-engineering main #arquitetura .section-head {display:grid;grid-template-columns:55fr 38fr;column-gap:7%;align-items:end}
+.sd-engineering main #arquitetura .section-tag {grid-column:1/-1}
+.sd-engineering main #arquitetura .section-sub {margin-bottom:6px}
+.sd-engineering main .arch-diagram {margin-block:clamp(34px,4.5vw,80px);padding:2% 3%;background:var(--panel);border:1px solid var(--rule);border-radius:18px}
+.sd-engineering main .arch-svg {width:100%;height:auto;display:block;stroke:none;fill:none}
+.sd-engineering main .sd-compact {display:none}
+.sd-engineering main .arch-flow {stroke:var(--accent);stroke-width:1.35;stroke-dasharray:6 6}
+.sd-engineering main .arch-node rect {fill:var(--base);stroke:var(--rule)}
+.sd-engineering main .arch-node.hi rect {stroke:var(--accent)}
+.sd-engineering main .arch-node text {font-size:12px;fill:var(--ink);letter-spacing:-.03em;font-weight:580}
+.sd-engineering main .arch-node .sub {font-size:9.5px;fill:var(--muted);font-weight:430}
+.sd-engineering main .arch-legend {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 4%}
+.sd-engineering main :is(.arch-leg,.sec-card) {padding-top:24px;border-top:1px solid var(--rule)}
+.sd-engineering main .arch-leg b {display:block;font-weight:540;letter-spacing:-.042em;font-size:clamp(22px,1.85vw,33px)}
+.sd-engineering main .arch-leg span,.sd-engineering main .sec-card p,.sd-engineering main .why {display:block;margin-top:10px}
+.sd-engineering main .sec-grid {display:grid;gap:30px}
+.sd-engineering main .sd-engineering-end {padding-block:clamp(45px,5vw,84px)}
+.sd-engineering main .stack-layer {display:grid;grid-template-columns:43fr 49fr;gap:18px 8%;align-items:center;padding:clamp(25px,3.2vw,60px) 0;border-top:1px solid var(--rule)}
+.sd-engineering main .stack-layer:last-child {border-bottom:1px solid var(--rule)}
+.sd-engineering main .stack-layer h4 {font-size:clamp(26px,2.5vw,46px)}
+.sd-engineering main .stack-tags {display:flex;flex-wrap:wrap;gap:8px}
+.sd-engineering main .stack-tag {padding:9px 15px;border-radius:13px;font-size:clamp(15px,1.12vw,20px);color:var(--ink);background:var(--panel)}
+.sd-engineering main .tech-sheet.highlight path:nth-child(2) {fill:var(--aura)}
+@media (hover:hover) {
+  :is(.services-page,.sd-engineering) main .btn-primary:hover {color:var(--base);background:var(--ink)}
+  :is(.services-page,.sd-engineering) main .btn-ghost:hover,.services-page main :is(.faq-question,.ei-service-nav a):hover,.sd-engineering main .stack-layer:hover h4 {color:var(--accent)}
+}
+@keyframes evolve-rotate {from {rotate:-35deg;opacity:.2}to {rotate:0deg;opacity:1}}
+@keyframes evolve-sheets {from {translate:0 14px;opacity:.1}to {translate:0 0;opacity:1}}
+@keyframes evolve-circuit {to {stroke-dashoffset:-72}}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-paused) .services-page main .tech-figure {animation:evolve-rotate 1.2s cubic-bezier(.17,.78,.23,1) both}
+  html:not(.motion-paused) .sd-engineering main .tech-figure {animation:evolve-sheets .55s cubic-bezier(.2,.78,.23,1) both}
+  html:not(.motion-paused) .sd-engineering main .arch-flow {animation:evolve-circuit 1.9s linear 2}
+  html:not(.motion-paused) .services-page main .ei-nav-art svg {transition:transform .22s ease-out}
+  html:not(.motion-paused) .services-page main .ei-service-nav a:hover svg {transform:translateY(-4px)}
+}
+@media(max-width:1050px) {
+  .services-page main .svc-features-grid {grid-template-columns:1fr}
+  .services-page main .ei-solution {align-items:start}
+  .services-page main .ei-service-nav a {gap:8px}
+  .services-page main .ei-service-nav {gap:18px}
+  .sd-engineering main .arch-legend {grid-template-columns:1fr 1fr}
+}
+@media(max-width:920px) {
+  .sd-engineering main .arch-svg {display:none}
+  .sd-engineering main .sd-compact {display:block;max-width:485px;margin:auto}
+  .sd-engineering main #arquitetura .section-head {grid-template-columns:1fr}
+  .sd-engineering main #arquitetura .section-title {max-width:19ch}
+  .sd-engineering main #arquitetura .section-sub {margin-block:20px 0}
+  .services-page main .ei-service-nav a {flex-direction:column;align-items:start}
+  .services-page main .ei-nav-art {width:84px}
+}
+@media(max-width:760px) {
+  :is(.services-page,.sd-engineering) main {background:radial-gradient(ellipse 85vw 380px at 72% 285px,var(--aura),transparent)}
+  :is(.services-page,.sd-engineering) main .tech-illustrated {display:block}
+  :is(.services-page,.sd-engineering) main .tech-figure {max-width:365px;margin:30px auto 0}
+  :is(.services-page,.sd-engineering) main h1 {font-size:clamp(32px,8.9vw,57px)}
+  :is(.services-page,.sd-engineering) main :is(.btn-ghost,.btn-primary) {font-size:15px;min-height:48px}
+  :is(.services-page,.sd-engineering) main :is(.hero-btns,.cta-btns,.sd-engineering-end) {gap:8px 18px}
+  .services-page main :is(.hero-btns,.cta-btns,.svc-detail-footer) {margin-top:22px}
+  .services-page main .ei-hero,.sd-engineering main #stack .section-head {padding-block:40px 30px}
+  .services-page main .ei-hero p,.sd-engineering main #stack .section-sub {max-width:100%;margin-top:20px}
+  .services-page main .ei-service-nav {grid-template-columns:1fr;gap:0}
+  .services-page main .ei-service-nav a {align-items:center;flex-direction:row;gap:16px;padding:14px 0}
+  .services-page main .ei-service-nav a+a {border-top:1px solid var(--rule)}
+  .services-page main .ei-nav-art {width:68px}
+  .services-page main .ei-solution,.services-page main .capability-note .section-head,.services-page main .ei-faq-layout,
+  .sd-engineering main #seguranca .wrap,.sd-engineering main .stack-layer {grid-template-columns:minmax(0,1fr)}
+  .services-page main .ei-solution-details {grid-area:auto;margin-top:28px}
+  .services-page main .offer-start {margin-top:18px}
+  .services-page main .ei-solution-art svg {height:210px}
+  .sd-engineering main #arquitetura {padding-top:40px}
+  .sd-engineering main .arch-diagram {padding:12px 5px}
+}
+@media(max-width:550px) {
+  .sd-engineering main .arch-legend {grid-template-columns:1fr;gap:22px}
+  :is(.services-page,.sd-engineering) main :is(.hero-btns,.cta-btns,.sd-engineering-end) {flex-direction:column;align-items:start}
+  .services-page main .btn-ghost {text-align:left}
+}

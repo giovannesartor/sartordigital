@@ -2,7 +2,7 @@
   "pt": {
     "lang": "pt-br",
     "home": "/",
-    "source": "suporte.html",
+    "source": "servicos.html",
     "route": "/portfolio/vimezzo-studio/",
     "productLocale": "pt-br",
     "title": "Vimezzo Studio — Inteligência Artificial e Automação Audiovisual | Sartor Digital",
@@ -172,7 +172,7 @@
   "en": {
     "lang": "en-us",
     "home": "/en/",
-    "source": "en/support.html",
+    "source": "en/services.html",
     "route": "/en/portfolio/vimezzo-studio/",
     "productLocale": "en-us",
     "title": "Vimezzo Studio — AI and Video Automation | Sartor Digital",
@@ -342,7 +342,7 @@
   "es": {
     "lang": "es-es",
     "home": "/es/",
-    "source": "es/soporte.html",
+    "source": "es/servicios.html",
     "route": "/es/portfolio/vimezzo-studio/",
     "productLocale": "es-es",
     "title": "Vimezzo Studio — Inteligencia Artificial y Automatización Audiovisual | Sartor Digital",

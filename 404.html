@@ -1,68 +1,43 @@
-<!DOCTYPE html>
-
-<html data-theme="light" lang="pt-br">
+<!doctype html>
+<html lang="pt-br" data-theme="dark">
 <head>
 <meta charset="utf-8"/>
-<script>(function(){var t=localStorage.getItem('sd-theme')||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>try{const h=document.documentElement;h.dataset.theme=localStorage.getItem('sd-theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');h.classList.toggle('motion-paused',matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('sd-motion')==='paused')}catch{}</script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Página não encontrada — Sartor Digital</title>
 <meta content="noindex" name="robots"/>
-<meta content="#F7F8FA" name="theme-color"/>
-<link href="assets/signature-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<style>
-    :root{--bg:#F7F8FA;--bg-2:#FFFFFF;--bg-3:#EFF1F5;--border:rgba(0,0,0,0.09);--border-hi:rgba(5,150,105,0.35);--green:#059669;--green-dim:rgba(5,150,105,0.08);--card-hover:rgba(0,0,0,0.04);--text:#0A0A14;--text-2:#4B5563;--text-3:#9CA3AF;--shadow-sm:0 1px 2px rgba(0,0,0,0.06);--radius-sm:8px;--radius:14px;--font-head:'Space Grotesk',sans-serif;--font-body:'Inter',sans-serif;--font-mono:'JetBrains Mono',monospace;--ease:cubic-bezier(0.4,0,0.2,1)}
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative;overflow:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
-    a{text-decoration:none;color:inherit}
-    .bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;opacity:.5;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 20%,transparent 75%)}
-    .bg-halo{position:fixed;top:-260px;left:50%;transform:translateX(-50%);width:900px;height:600px;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,var(--green-dim),transparent 60%);opacity:.9}
-    .container{position:relative;z-index:1;max-width:560px}
-    .nav-logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:600;font-size:1.02rem;letter-spacing:-.02em;color:var(--text);margin-bottom:44px}
-    .logo-mark{width:30px;height:30px;flex-shrink:0}
-    .error-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.78rem;font-weight:500;color:var(--green);background:var(--green-dim);border:1px solid var(--border-hi);padding:6px 14px;border-radius:100px;margin-bottom:24px}
-    .error-code{font-family:var(--font-head);font-size:clamp(5.5rem,15vw,9rem);font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--text);margin-bottom:12px}
-    h1{font-family:var(--font-head);font-size:clamp(1.35rem,4vw,1.7rem);font-weight:600;margin-bottom:14px;letter-spacing:-.02em}
-    p{color:var(--text-2);font-size:1rem;line-height:1.65;margin-bottom:34px}
-    .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-    .btn-primary{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#04120C;font-weight:600;font-size:.92rem;padding:13px 26px;border-radius:var(--radius);border:none;cursor:pointer;transition:all .2s var(--ease);font-family:var(--font-body)}
-    .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
-    .btn-ghost{display:inline-flex;align-items:center;gap:9px;background:var(--bg-2);color:var(--text);font-weight:500;font-size:.92rem;padding:12px 24px;border-radius:var(--radius);border:1px solid var(--border);cursor:pointer;transition:all .2s var(--ease);font-family:var(--font-body)}
-    .btn-ghost:hover{border-color:var(--border-hi);color:var(--green);transform:translateY(-1px)}
-    .links{margin-top:34px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:.86rem}
-    .links a{color:var(--text-3);padding:6px 12px;border-radius:var(--radius-sm);transition:color .2s,background .2s}
-    .links a:hover{color:var(--green);background:var(--card-hover)}
-    .links span{color:var(--text-3);opacity:.4}
-  </style>
+<meta content="#07130f" name="theme-color"/>
+<link rel="icon" href="/assets/signature-mark.svg?v=3d1" type="image/svg+xml">
+<link rel="preload" href="/assets/evolve/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/icons.css?v=3d1"/><link rel="stylesheet" href="/assets/evolve/site.css?v=3d1"/>
+<script defer src="/assets/evolve/site.js?v=3d1"></script>
+</head>
+<body class="error-page">
+<a class="skip" href="#main-content">Pular para o conteúdo</a>
 
-<link href="assets/icons.css?v=20261116" rel="stylesheet"/><link href="assets/experience.css?v=20261116-6" rel="stylesheet"/><style>.error-page{font-family:var(--font-body)!important;display:grid!important;place-items:center;min-height:100svh;padding:70px 6%!important}.error-page main{width:100%;max-width:900px}.error-page .container{max-width:780px;margin:auto;text-align:center}.error-page .error-code{color:var(--green)!important;font:500 clamp(130px,23vw,280px)/1 var(--font-head)!important;letter-spacing:-.085em;margin:25px 0}.error-page h1{color:var(--text)!important;font:500 clamp(32px,4vw,54px)/1.15 var(--font-head)!important;letter-spacing:-.05em}.error-page h1 em{font-style:normal;color:var(--green)}.error-page p{color:var(--text-2)!important;font-size:16px;line-height:1.8;margin:20px auto;max-width:560px}.error-page .nav-logo,.error-page .btns,.error-page .links{justify-content:center!important}.error-page .btns{display:flex;flex-wrap:wrap;gap:15px;margin-top:30px}.error-page .links{display:flex;gap:25px;margin-top:30px;font-size:13px;color:var(--text-2)}.error-theme-toggle{position:fixed;top:24px;right:24px}.error-page .interior-signal{display:none}.error-page .nav-logo{display:inline-flex!important}.error-page .btn-home,.error-page .btn-back{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--border)!important;background:var(--bg-2)!important;color:var(--text)!important;border-radius:8px;padding:15px 22px;font-size:13px}.error-page .btn-home{background:var(--green)!important;color:var(--bg)!important}</style></head>
-<body class="interior-page services-page error-page"><a class="studio-skip" href="#main-content">Pular para o conteúdo</a>
-<div class="bg-grid"></div>
-<div class="bg-halo"></div>
-<main id="main-content" tabindex="-1"><div class="container">
-<a class="nav-logo" href="/">
-<img alt="" class="logo-mark" height="34" src="assets/signature-mark.svg" width="34"/>
-      Sartor Digital
-    </a>
-<div class="error-tag"><i class="fas fa-triangle-exclamation"></i> Erro 404</div>
-<div aria-hidden="true" class="error-code">404</div>
-<h1>Um desvio.<br/><em>Não um ponto final.</em></h1>
-<p>O endereço que você procura não existe ou foi movido. Volte para a página inicial ou fale comigo diretamente pelo WhatsApp.</p>
-<div class="btns">
-<a class="btn-primary" href="/"><i class="fas fa-house"></i> Voltar ao início</a>
-<a class="btn-ghost" href="https://wa.me/5554993031264" rel="noopener" target="_blank"><i class="fab fa-whatsapp"></i> Falar comigo</a>
-</div>
-<div class="links">
-<a href="/servicos.html">Serviços</a><span>·</span>
-<a href="/care">Sartor Care</a><span>·</span>
-<a href="/en/">English</a><span>·</span>
-<a href="/es/">Español</a>
-</div>
-</div></main>
-<script src="assets/site-v2.js?v=signature-2"></script>
-<script src="assets/studio.js?v=icons-20261116"></script><button aria-label="Alternar tema" class="theme-toggle error-theme-toggle" id="themeToggle" type="button"><i aria-hidden="true" class="fas fa-moon" id="themeIcon"></i><svg aria-hidden="true" class="sd-icon sd-theme-sun" data-icon="sun" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><svg aria-hidden="true" class="sd-icon sd-theme-moon" data-icon="moon" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"></path></svg></button><script>document.getElementById('themeToggle').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('sd-theme',next);});</script><script>(()=>{const b=document.getElementById('themeToggle');if(!b)return;const sync=()=>{const dark=document.documentElement.dataset.theme==='dark';b.setAttribute('aria-label',dark?'Ativar tema claro':'Ativar tema escuro');b.title=b.getAttribute('aria-label');b.setAttribute('aria-pressed',String(dark));const i=document.getElementById('themeIcon');if(i)i.className=dark?'fas fa-sun':'fas fa-moon';};sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();</script>
+<svg style="position:absolute" width="0" height="0" class="glyphs" aria-hidden="true"><defs>
+<symbol id="sign" viewBox="0 0 36 44"><path d="M31 3H13a10 10 0 0 0 0 20h11a7 7 0 0 1 0 14H5" stroke-width="3.6"/><path d="M31 9H13a4 4 0 0 0 0 8h11a13 13 0 0 1 0 26H5" stroke-width="1.8"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg class="" aria-hidden="true"><use href="#sign"/></svg>Sartor Digital</a>
+<nav id="links"><a href="/#cases">Projetos</a><a href="/#servicos">Serviços</a><a href="/#care">Sartor Care</a><a href="/#sobre">Sobre</a><a class="mob-contact" href="/#contato">Vamos conversar<svg class="ne" aria-hidden="true"><use href="#arr"/></svg></a></nav>
+<div class="tools"><select id="language" aria-label="Idioma"><option value="/" selected>PT</option><option value="/en/">EN</option><option value="/es/">ES</option></select>
+<button id="mode" aria-label="Alternar tema"><svg class="" aria-hidden="true"><use href="#sun"/></svg><svg class="" aria-hidden="true"><use href="#moon"/></svg></button>
+<a class="pill top-cta" href="/#contato">Vamos conversar<svg class="ne" aria-hidden="true"><use href="#arr"/></svg></a>
+<button aria-label="Menu" id="burger" aria-controls="links" aria-expanded="false"><svg class="" aria-hidden="true"><use href="#menu"/></svg></button></div>
+</div></header>
+<main id="main-content" class="wrap"><p>Erro 404</p><h1>Essa página mudou de endereço.</h1><p>Volte à página inicial ou me conte o que estava procurando.</p><div class="actions"><a class="pill primary" href="/">Voltar ao início <svg class="ne" aria-hidden="true"><use href="#arr"/></svg></a><a class="simple" href="https://wa.me/5554993031264">WhatsApp <svg class="ne" aria-hidden="true"><use href="#arr"/></svg></a></div></main>
+<footer><div class="wrap">
+<div class="end"><a class="brand" href="/"><svg class="" aria-hidden="true"><use href="#sign"/></svg>Sartor Digital</a><a class="meet" href="https://calendly.com/giovannesartor">Marcar uma conversa<svg class="ne" aria-hidden="true"><use href="#arr"/></svg></a></div>
+<div class="sitemap"><div><a href="/#cases">Projetos</a><a href="/#produtos">Produtos</a><a href="/#processo">Processo</a><a href="/#faq">FAQ</a></div>
+<div><a href="/servicos">Serviços</a><a href="/care">Sartor Care</a><a href="/arquitetura">Arquitetura e segurança</a><a href="/stack">Tecnologias</a></div>
+<div><a href="https://wa.me/5554993031264">WhatsApp</a><a href="mailto:contato@sartordigital.online">contato@sartordigital.online</a><a href="https://www.instagram.com/sartordigital">Instagram</a><a href="https://www.linkedin.com/in/giovannesartor/">LinkedIn</a></div></div>
+<div class="legal"><small>© 2026 Sartor Digital · Marca operada pela AGS Consultoria e Participações Ltda. · CNPJ 69.350.813/0001-08. Todos os direitos reservados.</small><button id="motion" aria-label="Pausar movimento" data-pause="Pausar movimento" data-play="Ativar movimento"><svg class="" aria-hidden="true"><use href="#stop"/></svg><svg class="" aria-hidden="true"><use href="#play"/></svg></button></div></div></footer>
 </body>
 </html>

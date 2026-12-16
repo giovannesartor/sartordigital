@@ -1,13 +1,12 @@
-<!DOCTYPE html>
-
-<html data-theme="light" lang="es">
+<!doctype html>
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8"/>
-<script>(function(){var t=localStorage.getItem('sd-theme')||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>try{const h=document.documentElement;h.dataset.theme=localStorage.getItem('sd-theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');h.classList.toggle('motion-paused',matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('sd-motion')==='paused')}catch{}</script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Stack tecnológico — Sartor Digital</title>
 <meta content="Elegimos las herramientas según tus procesos, integraciones y continuidad del sistema. Aquí están las tecnologías para quienes quieren conocer los detalles." name="description"/>
-<meta content="#F7F8FA" name="theme-color"/>
+<meta content="#07130f" name="theme-color"/>
 <meta content="AGS Consultoria e Participações Ltda." name="author"/>
 <link href="https://sartordigital.online/es/stack" rel="canonical"/>
 <link href="https://sartordigital.online/stack" hreflang="pt-br" rel="alternate"/>
@@ -26,41 +25,32 @@
 <meta content="Stack tecnológico — Sartor Digital" name="twitter:title"/>
 <meta content="Elegimos las herramientas según tus procesos, integraciones y continuidad del sistema. Aquí están las tecnologías para quienes quieren conocer los detalles." name="twitter:description"/>
 <meta content="https://sartordigital.online/es/og-image.png" name="twitter:image"/>
-<link href="../assets/signature-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="icon" href="/assets/signature-mark.svg?v=3d1" type="image/svg+xml">
+<link rel="preload" href="/assets/evolve/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/icons.css?v=3d1"/><link rel="stylesheet" href="/assets/evolve/site.css?v=3d1"/><link rel="stylesheet" href="/assets/evolve-tech.css?v=3d1"/>
+<script defer src="/assets/evolve/site.js?v=3d1"></script><script defer src="/assets/evolve-tech.js?v=3d1"></script>
+</head>
+<body class="sd-engineering">
+<a class="skip" href="#main-content">Saltar al contenido</a>
 
-<link href="../assets/icons.css?v=20261116" rel="stylesheet"/><link href="../assets/experience.css?v=20261116-6" rel="stylesheet"/><link rel="stylesheet" href="/assets/home.css"/></head>
-<body class="sd-engineering"><a class="skip-link" href="#main">Saltar al contenido</a>
-<div class="bg-grid"></div>
-<div class="bg-halo"></div>
-<div class="scroll-bar"><div class="scroll-fill" id="scrollFill"></div></div>
-<nav class="nav" id="nav">
-<div class="nav-inner">
-<a class="nav-logo" href="/es/#home">
-<img alt="" class="logo-mark" height="34" src="../assets/signature-mark.svg" width="34"/>
-      Sartor Digital
-    </a>
-<div class="nav-links">
-<a href="/es/#cases">Proyectos</a>
-<a href="/es/#care">Sartor Care</a>
-<a href="/es/#servicos">Servicios</a>
-<a href="/es/#produtos">Productos</a>
-<a href="/es/#sobre">Nosotros</a>
-<a href="/es/#processo">Proceso</a>
-<a href="/es/#faq">FAQ</a>
-</div>
-<div class="nav-actions">
-<div class="lang-pill"><a class="lang-btn" href="/stack">PT</a><a class="lang-btn" href="/en/stack">EN</a><a class="lang-btn active" href="/es/stack">ES</a></div>
-<button aria-label="Cambiar tema" class="theme-toggle" id="themeToggle" title="Cambiar tema"><i aria-hidden="true" class="fas fa-moon" id="themeIcon"></i><svg aria-hidden="true" class="sd-icon sd-theme-sun" data-icon="sun" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><svg aria-hidden="true" class="sd-icon sd-theme-moon" data-icon="moon" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"></path></svg></button>
-<a class="nav-cta" href="/es/#contato">Diagnóstico inicial</a>
-</div>
-<button aria-label="Menu" class="mob-toggle" id="mobToggle"><svg aria-hidden="true" class="sd-icon" data-icon="menu" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
-</div>
-</nav>
-<main id="main"><section class="section" data-section="04" id="stack">
+<svg style="position:absolute" width="0" height="0" class="glyphs" aria-hidden="true"><defs>
+<symbol id="sign" viewBox="0 0 36 44"><path d="M31 3H13a10 10 0 0 0 0 20h11a7 7 0 0 1 0 14H5" stroke-width="3.6"/><path d="M31 9H13a4 4 0 0 0 0 8h11a13 13 0 0 1 0 26H5" stroke-width="1.8"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="/es/"><svg class="" aria-hidden="true"><use href="#sign"/></svg>Sartor Digital</a>
+<nav id="links"><a href="/es/#cases">Proyectos</a><a href="/es/#servicos">Servicios</a><a href="/es/#care">Sartor Care</a><a href="/es/#sobre">Nosotros</a><a class="mob-contact" href="/es/#contato">Hablemos<svg class="ne" aria-hidden="true"><use href="#arr"/></svg></a></nav>
+<div class="tools"><select id="language" aria-label="Idioma"><option value="/stack">PT</option><option value="/en/stack">EN</option><option value="/es/stack" selected>ES</option></select>
+<button id="mode" aria-label="Cambiar tema"><svg class="" aria-hidden="true"><use href="#sun"/></svg><svg class="" aria-hidden="true"><use href="#moon"/></svg></button>
+<a class="pill top-cta" href="/es/#contato">Hablemos<svg class="ne" aria-hidden="true"><use href="#arr"/></svg></a>
+<button aria-label="Menú" id="burger" aria-controls="links" aria-expanded="false"><svg class="" aria-hidden="true"><use href="#menu"/></svg></button></div>
+</div></header>
+<main id="main-content"><section class="section" data-section="04" id="stack">
 <div class="wrap">
 <div class="section-head fade-in"><div class="section-tag">stack</div><h1 class="section-title">La base técnica de cada entrega</h1><p class="section-sub">Elegimos las herramientas según tus procesos, integraciones y continuidad del sistema. Aquí están las tecnologías para quienes quieren conocer los detalles.</p></div>
 <div class="stack-layers">
@@ -72,65 +62,12 @@
 <div class="stack-layer fade-in"><div><h4>Seguridad &amp; Calidad</h4><div class="why">Acceso controlado, datos protegidos y código cubierto por tests.</div></div><div class="stack-tags"><span class="stack-tag">OAuth</span><span class="stack-tag">SSO</span><span class="stack-tag">LGPD</span><span class="stack-tag">Tests automatizados</span><span class="stack-tag">Observabilidad</span></div></div>
 </div>
 </div>
-</section><div class="wrap sd-engineering-end"><a href="/es/#contato" class="btn-primary">Hablar de un proyecto <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="/es/arquitectura" class="btn-ghost">Arquitectura y seguridad <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></main><footer class="footer">
-<div class="wrap">
-<div class="footer-top">
-<div class="footer-brand">
-<a class="nav-logo" href="/es/#home"><img alt="" class="logo-mark" height="34" src="../assets/signature-mark.svg" width="34"/> Sartor Digital</a>
-<p>IA, sistemas a medida y evolución de software para operaciones B2B. Atención remota en todo Brasil, en portugués, inglés y español.</p>
-</div>
-<div class="footer-col">
-<h5>Empresa</h5>
-<a href="/es/#servicos">Servicios</a>
-<a href="/es/#cases">Casos</a>
-<a href="/es/#produtos">Productos</a>
-<a href="/es/#sobre">Nosotros</a>
-<a href="/es/#processo">Proceso</a>
-</div>
-<div class="footer-col">
-<h5>Técnico</h5>
-<a href="/es/arquitectura">Arquitectura</a>
-<a href="/es/stack">Stack</a>
-<a href="/es/arquitectura#seguranca">Seguridad &amp; privacidad</a>
-<a href="/es/#faq">FAQ</a>
-</div>
-<div class="footer-col">
-<h5>Contacto</h5>
-<a href="https://calendly.com/giovannesartor" rel="noopener" target="_blank">Agendar llamada</a>
-<a href="https://wa.me/5554993031264" rel="noopener" target="_blank">WhatsApp</a>
-<a href="mailto:contato@sartordigital.online">E-mail</a>
-<a href="/es/care">Sartor Care</a>
-</div>
-</div>
-<div class="footer-bottom">
-<p class="footer-copy">© 2026 Sartor Digital · Marca operada por AGS Consultoria e Participações Ltda. · CNPJ brasileño 69.350.813/0001-08. Todos los derechos reservados.</p>
-<div class="footer-socials">
-<a aria-label="Instagram" class="f-social" href="https://www.instagram.com/sartordigital" rel="noopener" target="_blank"><i class="fab fa-instagram"></i></a>
-<a aria-label="LinkedIn" class="f-social" href="https://www.linkedin.com/in/giovannesartor/" rel="noopener" target="_blank"><i class="fab fa-linkedin"></i></a>
-<a aria-label="WhatsApp" class="f-social" href="https://wa.me/5554993031264" rel="noopener" target="_blank"><i class="fab fa-whatsapp"></i></a>
-</div>
-</div>
-</div>
-</footer>
-<a aria-label="WhatsApp" class="wa-float" href="https://wa.me/5554993031264?text=Ol%C3%A1%2C%20Giovanne!%20Vim%20pelo%20site%20e%20quero%20conversar." rel="noopener" target="_blank"><i class="fab fa-whatsapp"></i></a>
-<script>
-  window.addEventListener('scroll',()=>{
-    const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
-    document.getElementById('scrollFill').style.width=Math.min(pct,100)+'%';
-    document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
-  });
-  const html=document.documentElement,btn=document.getElementById('themeToggle'),icon=document.getElementById('themeIcon');
-  const saved=localStorage.getItem('sd-theme')||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
-  html.setAttribute('data-theme',saved);icon.className=saved==='dark'?'fas fa-sun':'fas fa-moon';
-  btn.addEventListener('click',()=>{const next=html.getAttribute('data-theme')==='dark'?'light':'dark';html.setAttribute('data-theme',next);icon.className=next==='dark'?'fas fa-sun':'fas fa-moon';localStorage.setItem('sd-theme',next);});
-  const obs=new IntersectionObserver((es)=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),Math.min(i*50,300));obs.unobserve(e.target);}});},{threshold:.12});
-  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
-  const cntObs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target,t=parseInt(el.dataset.count);let c=0;const step=Math.max(1,Math.ceil(t/40));const iv=setInterval(()=>{c=Math.min(c+step,t);el.textContent=c;if(c>=t)clearInterval(iv);},34);cntObs.unobserve(el);}});},{threshold:.6});
-  document.querySelectorAll('[data-count]').forEach(el=>cntObs.observe(el));
-  const mobBtn=document.getElementById('mobToggle'),navEl=document.getElementById('nav');
-  mobBtn.addEventListener('click',()=>navEl.classList.toggle('nav-open'));
-  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>navEl.classList.remove('nav-open')));
-</script>
-<script src="../assets/site-v2.js?v=signature-2"></script>
-<script src="../assets/studio.js?v=icons-20261116"></script><script>(()=>{const b=document.getElementById('themeToggle');if(!b)return;const sync=()=>{const dark=document.documentElement.dataset.theme==='dark';b.setAttribute('aria-label',dark?'Activar tema claro':'Activar tema oscuro');b.title=b.getAttribute('aria-label');b.setAttribute('aria-pressed',String(dark));const i=document.getElementById('themeIcon');if(i)i.className=dark?'fas fa-sun':'fas fa-moon';};sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();</script>
-</body></html>
+</section><div class="wrap sd-engineering-end"><a class="btn-primary" href="/es/#contato">Hablar de un proyecto <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="20"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a class="btn-ghost" href="/es/arquitectura">Arquitectura y seguridad <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="20"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div></main>
+<footer><div class="wrap">
+<div class="end"><a class="brand" href="/es/"><svg class="" aria-hidden="true"><use href="#sign"/></svg>Sartor Digital</a><a class="meet" href="https://calendly.com/giovannesartor">Agendar una reunión<svg class="ne" aria-hidden="true"><use href="#arr"/></svg></a></div>
+<div class="sitemap"><div><a href="/es/#cases">Proyectos</a><a href="/es/#produtos">Productos</a><a href="/es/#processo">Proceso</a><a href="/es/#faq">FAQ</a></div>
+<div><a href="/es/servicios">Servicios</a><a href="/es/care">Sartor Care</a><a href="/es/arquitectura">Arquitectura y seguridad</a><a href="/es/stack">Tecnologías</a></div>
+<div><a href="https://wa.me/5554993031264">WhatsApp</a><a href="mailto:contato@sartordigital.online">contato@sartordigital.online</a><a href="https://www.instagram.com/sartordigital">Instagram</a><a href="https://www.linkedin.com/in/giovannesartor/">LinkedIn</a></div></div>
+<div class="legal"><small>© 2026 Sartor Digital · Marca operada por AGS Consultoria e Participações Ltda. · CNPJ brasileño 69.350.813/0001-08. Todos los derechos reservados.</small><button id="motion" aria-label="Pausar movimiento" data-pause="Pausar movimiento" data-play="Activar movimiento"><svg class="" aria-hidden="true"><use href="#stop"/></svg><svg class="" aria-hidden="true"><use href="#play"/></svg></button></div></div></footer>
+</body>
+</html>

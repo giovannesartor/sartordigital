@@ -1,0 +1,26 @@
+/* Retain the product's violet inside the studio palette. */
+.vimezzo-case .vc-hero{padding:clamp(42px,5vw,92px) 0 0;background:radial-gradient(ellipse at 80% 35%,color-mix(in srgb,var(--vc-accent) 13%,transparent),transparent 68%)}
+.vimezzo-case .vc-wrap{width:min(89%,1520px)}
+.vimezzo-case .vc-heading{align-items:center;gap:6%;margin-bottom:clamp(38px,6vw,88px)}
+.vimezzo-case h1{font-size:clamp(46px,6.7vw,110px);line-height:1;letter-spacing:-.075em}
+.vimezzo-case h2{font-size:clamp(34px,3.7vw,76px);line-height:1.05;letter-spacing:-.062em}
+.vimezzo-case main p{color:var(--muted);text-wrap:pretty}
+.vimezzo-case .vc-intro p,.vimezzo-case .vc-section-head>p{font-size:clamp(17px,1.36vw,23px);line-height:1.58}
+.vimezzo-case .vc-section{padding-block:clamp(58px,7vw,126px)}
+.vimezzo-case .vc-stage{background:radial-gradient(ellipse at top,var(--vc-stage),var(--base) 80%);padding:26px 7% 0}
+.vimezzo-case .vc-stage figcaption{margin-inline:-9%;padding:15px 9%;font-size:13px}
+.vc-facts dd,.vc-plans h3,.vc-rows p,.vc-solution p{font-size:clamp(16px,1.21vw,20px);line-height:1.62}
+.vc-facts dt,.vc-note,.vc-back,.vc-stage-top,.vc-intro small{font-size:14px}
+.vimezzo-case .vc-wave{margin-block:36px}
+.vimezzo-case .vc-wave span{border-radius:6px}
+.vimezzo-case .vc-flow{background:linear-gradient(112deg,var(--vc-stage),var(--panel))}
+.vimezzo-case .vc-intro a,.vc-end-actions a:not(:last-child){display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:12px 23px;background:var(--vc-accent);color:var(--base);border-radius:28px;font-size:16px}
+.vimezzo-case .vc-end-actions .btn-ghost{background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
+.vimezzo-case .vc-end-actions a:hover,.vimezzo-case .vc-intro a:hover{background:var(--ink);color:var(--base)}
+.vimezzo-case .vc-plans p{color:var(--ink);font-size:clamp(33px,3.6vw,64px);letter-spacing:-.06em}
+@media(max-width:800px){
+ .vimezzo-case .vc-heading{gap:32px}
+ .vimezzo-case .vc-stage{padding:16px 4% 0}
+ .vimezzo-case .vc-stage figcaption{margin-inline:-5%;padding:12px 5%}
+ .vimezzo-case .vc-stage-top,.vimezzo-case .vc-stage figcaption{font-size:11px}
+}
