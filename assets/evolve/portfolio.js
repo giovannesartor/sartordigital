@@ -50,7 +50,7 @@
     show(id,Math.sign(id-current))
     index.open=false
     gallery.focus({preventScroll:true})
-    gallery.scrollIntoView({behavior:motion()?'smooth':'instant'})
+    gallery.scrollIntoView({behavior:'instant'})
   }))
   function step(dir){
     show(choices[(choices.indexOf(current)+dir+choices.length)%choices.length],dir)
@@ -113,4 +113,36 @@
     window.open(brief.action+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')
   }
   brief.querySelector('button').disabled=false
+})()
+
+// Keep the direct navigation controls independent of the scroll exhibition.
+;(() => {
+  const root = document.documentElement
+  function loadTunnel(){
+    if (root.classList.contains('motion-paused')) return
+    document.removeEventListener('sd:display',loadTunnel)
+    // Reserve the scroll distance before the browser resolves incoming #cases and #care links.
+    const hero = document.querySelector('#home')
+    hero.classList.add('immersive-enabled')
+    import('/assets/immersive.js?v=3d2').catch(()=>{
+      const before=hero.getBoundingClientRect().bottom
+      hero.classList.remove('immersive-enabled')
+      if(before<=100)scrollBy({top:hero.getBoundingClientRect().bottom-before,behavior:'instant'})
+    })
+  }
+  document.addEventListener('sd:display',loadTunnel)
+  loadTunnel()
+  // WebKit can cancel native fragment scrolling when the sticky scene is sized.
+  // Only align fresh links. Reload and back/forward keep their saved scroll positions.
+  if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    document.querySelector('main section:target, #contato:target')?.scrollIntoView({behavior:'instant'})
+  }
+  document.querySelectorAll('a[href="#cases"]').forEach(link=>link.addEventListener('click',e=>{
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    const gallery = document.querySelector('#cases')
+    if(location.hash !== '#cases')history.pushState(null,'','#cases')
+    gallery.scrollIntoView({behavior:'instant'})
+    gallery.focus({preventScroll:true})
+  }))
 })()

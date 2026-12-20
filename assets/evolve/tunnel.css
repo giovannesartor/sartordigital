@@ -1,0 +1,64 @@
+/* The opening keeps its natural height, including the full thumbnail strip on phones. */
+.immersive-screen{display:none}
+.immersive-hero{--bar-height:86px;--pin-height:calc(100svh - var(--bar-height));--travel:400svh}
+.immersive-enabled:not(.immersive-static)::after{content:"";display:block;height:var(--travel)}
+.immersive-enabled:not(.immersive-static) .immersive-pin{
+  position:sticky;top:calc(100svh - var(--pin-height));min-height:calc(100svh - var(--bar-height));isolation:isolate
+}
+.immersive-enabled:not(.immersive-static) .immersive-screen{
+  display:block;position:absolute;inset:auto 0 0;height:calc(100svh - var(--bar-height));overflow:clip;
+  opacity:var(--scene-alpha,0);pointer-events:none;visibility:hidden
+}
+.immersive-hero.in-tunnel .immersive-screen{visibility:visible}
+#immersive-canvas,#immersive-canvas canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#immersive-canvas{filter:blur(var(--scene-blur,0px))}
+.immersive-feature{
+  position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr auto;align-items:center;
+  gap:8px 42px;padding:clamp(44px,9svh,100px) 5.5% clamp(52px,8svh,88px);
+  background:linear-gradient(transparent,color-mix(in srgb,var(--base) 87%,transparent) 35%,var(--base) 96%);
+  opacity:0;visibility:hidden
+}
+.immersive-feature-kicker{font-size:14px;color:var(--accent);grid-column:1}
+.new-home .immersive-feature-title{grid-column:1;grid-row:2;line-height:1;font-size:min(6vw,9svh,100px);letter-spacing:-.07em}
+.new-home .immersive-feature-description{grid-column:1;max-width:78ch;font-size:clamp(14px,1.1vw,18px);line-height:1.45}
+.immersive-feature-link{grid-column:2;grid-row:2/4;justify-self:end}
+.tunnel-tools{position:absolute;bottom:10px;right:5.5%;display:flex;align-items:center;gap:18px}
+.tunnel-tools a,.tunnel-pause{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:99px;background:color-mix(in srgb,var(--base) 92%,transparent);font-size:13px}
+.tunnel-pause{padding:0;width:44px}
+.tunnel-tools a:hover,.tunnel-pause:hover{color:var(--accent)}
+.immersive-progress{position:absolute;inset:auto 0 0;height:2px;background:var(--rule)}
+.immersive-progress span{display:block;height:100%;transform:scaleX(0);transform-origin:left;background:var(--accent)}
+@media(max-width:940px){
+  .immersive-hero{--bar-height:72px;--travel:340svh}
+  .immersive-feature{column-gap:20px}
+}
+@media(max-width:740px), (max-aspect-ratio:4/5){
+  .immersive-feature{display:flex;align-items:start;flex-direction:column;gap:8px;padding-bottom:70px}
+  .immersive-feature-kicker{font-size:12px}
+  .new-home .immersive-feature-title{font-size:clamp(34px,10vw,56px)}
+  .new-home .immersive-feature-description{font-size:14px}
+  .immersive-feature-link{min-height:44px;font-size:14px;margin-top:5px}
+  .tunnel-tools{gap:10px;bottom:12px}
+  .tunnel-tools a{font-size:12px}
+}
+@media(max-height:680px){
+  .immersive-feature-kicker{display:none}
+  .new-home .immersive-feature-title{font-size:clamp(28px,6svh,46px)}
+  .new-home .immersive-feature-description{font-size:13px}
+  .immersive-feature{padding-bottom:60px}
+}
+@media(max-height:520px){
+  .new-home .immersive-feature-description{display:none}
+  .immersive-feature{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:8px;padding-bottom:58px;padding-top:18px}
+  .new-home .immersive-feature-title{font-size:clamp(21px,4vw,30px)}
+  .immersive-feature-link{font-size:12px;padding:0 12px;min-height:36px}
+  .tunnel-tools{bottom:6px}
+}
+#immersive-canvas:after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(transparent 75%,color-mix(in srgb,var(--base) 84%,transparent))
+}
+@media(max-height:605px) and (orientation:portrait){
+  .immersive-feature{gap:6px}
+  .new-home .immersive-feature-description{font-size:12px;line-height:1.35}
+}

@@ -108,7 +108,7 @@ function sculpture(canvas) {
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW)
   gl.enable(gl.DEPTH_TEST)
   const pose=gl.getUniformLocation(program,'pose'),aspect=gl.getUniformLocation(program,'aspect'),light=gl.getUniformLocation(program,'lightMode')
-  let px=0,py=0,x=0,y=0,time=0,last=0,frame=0,visible=true,progress=0
+  let px=0,py=0,x=0,y=0,time=0,last=0,frame=0,visible=true,covered=false,progress=0
   function resize(){
     const d=Math.min(2,devicePixelRatio,1150/Math.max(1,canvas.clientWidth))
     canvas.width=Math.round(canvas.clientWidth*d); canvas.height=Math.round(canvas.clientHeight*d)
@@ -117,10 +117,11 @@ function sculpture(canvas) {
     schedule()
   }
   function schedule(){
-    if(!frame && visible && !document.hidden && !gl.isContextLost())frame=requestAnimationFrame(paint)
+    if(!frame && !covered && visible && !document.hidden && !gl.isContextLost())frame=requestAnimationFrame(paint)
   }
   function paint(now){
     frame=0
+    if(covered||!visible)return
     const stop=document.documentElement.classList.contains('motion-paused')
     const dt=stop?0:Math.min(.064,(now-last)*.001)
     last=now; time+=dt
@@ -138,6 +139,7 @@ function sculpture(canvas) {
   window.addEventListener('pointermove',e=>{
     if(e.pointerType==='mouse'){px=2*e.clientX/innerWidth-1;py=2*e.clientY/innerHeight-1}
   },{passive:true})
+  document.addEventListener('sd:tunnel',e=>{covered=e.detail;schedule()})
   document.addEventListener('visibilitychange',schedule)
   canvas.addEventListener('webglcontextlost',()=>{visible=false;canvas.classList.remove('ready')})
   resize()

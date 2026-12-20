@@ -35,3 +35,14 @@ Referências de composição e navegação consultadas em 15 de dezembro de 2026
 - [Locomotive](https://locomotive.ca/en) concentra a navegação em poucas opções e facilita a conversa.
 - [Work & Co](https://work.co/) abre com uma mensagem curta sobre a atividade do estúdio.
 - [Web Animation Design](https://github.com/vercel-labs/open-agents/tree/71cac9f3874b3fcd0082a3f3db7ce63db87feafd/.agents/skills/web-animation-design) orientou as transições e a resposta à interrupção.
+
+## Transição entre a marca e os projetos
+
+| Elemento | Papel | Início | Duração | Mudança | Relação |
+| --- | --- | --- | --- | --- | --- |
+| Abertura completa em assets/immersive.js | Principal | 0% | 10% da rolagem | sobe e desaparece | texto, S e miniaturas saem juntos |
+| Câmera do portfólio | Principal | 2% | até a saída | entra no túnel original | ganha nitidez ao terminar a abertura |
+| Legendas dos três destaques | Apoio | aproximação de cada tela | conforme a rolagem | acompanham a parada | saem antes do próximo projeto |
+| Atalho e pausa | Estáticos | dentro do túnel | até a saída | mantêm a mesma posição | independem do movimento do mouse |
+
+Manter a barra de navegação fixa. O índice e os filtros continuam disponíveis sem WebGL. Conferir as três paradas, a reversão na primeira curva e a passagem para o índice no fim da rolagem.
