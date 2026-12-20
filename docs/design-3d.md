@@ -40,9 +40,12 @@ Referências de composição e navegação consultadas em 15 de dezembro de 2026
 
 | Elemento | Papel | Início | Duração | Mudança | Relação |
 | --- | --- | --- | --- | --- | --- |
-| Abertura completa em assets/immersive.js | Principal | 0% | 10% da rolagem | sobe e desaparece | texto, S e miniaturas saem juntos |
-| Câmera do portfólio | Principal | 2% | até a saída | entra no túnel original | ganha nitidez ao terminar a abertura |
+| S em assets/evolve/sculpture.js | Principal | 0% | 12% da rolagem | enquadra a curva superior e atravessa a abertura | usa o mesmo progresso suavizado da câmera |
+| Texto, miniaturas e pausa em assets/immersive.js | Apoio | 0% | 4% | somem juntos | liberam espaço para o S |
+| Câmera do portfólio em assets/immersive.js | Principal | 5% | até a saída | entra no túnel original | ganha nitidez enquanto as fitas passam pelas bordas |
 | Legendas dos três destaques | Apoio | aproximação de cada tela | conforme a rolagem | acompanham a parada | saem antes do próximo projeto |
 | Atalho e pausa | Estáticos | dentro do túnel | até a saída | mantêm a mesma posição | independem do movimento do mouse |
 
-Manter a barra de navegação fixa. O índice e os filtros continuam disponíveis sem WebGL. Conferir as três paradas, a reversão na primeira curva e a passagem para o índice no fim da rolagem.
+A navegação fica fixa para manter os atalhos acessíveis. O índice e os filtros continuam disponíveis sem WebGL. Com movimento reduzido, a abertura permanece estática.
+
+Revisar entre 5% e 12% da rolagem, inclusive ao inverter o sentido. A curva deve revelar as telas sem um quadro vazio nem um corte no contorno da marca. Conferir as três paradas e a passagem para o índice.

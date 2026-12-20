@@ -9,6 +9,8 @@
   display:block;position:absolute;inset:auto 0 0;height:calc(100svh - var(--bar-height));overflow:clip;
   opacity:var(--scene-alpha,0);pointer-events:none;visibility:hidden
 }
+/* The WebGL mark remains in front of the projects until the camera clears the bend. */
+.immersive-enabled:not(.immersive-static) .opening{position:relative;z-index:1;min-height:inherit}
 .immersive-hero.in-tunnel .immersive-screen{visibility:visible}
 #immersive-canvas,#immersive-canvas canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #immersive-canvas{filter:blur(var(--scene-blur,0px))}

@@ -124,7 +124,7 @@
     // Reserve the scroll distance before the browser resolves incoming #cases and #care links.
     const hero = document.querySelector('#home')
     hero.classList.add('immersive-enabled')
-    import('/assets/immersive.js?v=3d2').catch(()=>{
+    import('/assets/immersive.js?v=3d3').catch(()=>{
       const before=hero.getBoundingClientRect().bottom
       hero.classList.remove('immersive-enabled')
       if(before<=100)scrollBy({top:hero.getBoundingClientRect().bottom-before,behavior:'instant'})

@@ -9,6 +9,7 @@ import * as THREE from './vendor/three.js';
   const html = document.documentElement;
   const pin = hero.querySelector('.immersive-pin');
   const intro = hero.querySelector('.opening');
+  const openingControls = intro.querySelectorAll('.intro, .strip, #motion');
   const featureCopy = hero.querySelector('.immersive-feature');
   const progressBar = hero.querySelector('.immersive-progress > span');
   const tools = hero.querySelector('.tunnel-tools');
@@ -23,7 +24,7 @@ import * as THREE from './vendor/three.js';
   let texturesLoaded = 0, texturesFailed = 0, allTextures = 0;
   const cards = [], features = [], textures = new Map();
   const disposables = [];
-  const path = [[0,7],[.10,3],[.18,-6],[.28,-6],[.38,-17],[.43,-22],[.53,-22],[.63,-33],[.68,-38],[.78,-38],[.88,-49],[1,-57]];
+  const path = [[0,7],[.18,-6],[.28,-6],[.38,-17],[.43,-22],[.53,-22],[.63,-33],[.68,-38],[.78,-38],[.88,-49],[1,-57]];
 
   function opacity(el, value, interactive = false) {
     if (!el) return;
@@ -45,11 +46,10 @@ import * as THREE from './vendor/three.js';
     if (before <= bar.offsetHeight) scrollBy({top:hero.getBoundingClientRect().bottom-before,behavior:'instant'});
     host.classList.add('immersive-failed');
     host.dataset.ready = 'fallback';
-    stopMark(false);
+    frameOpening(0);
     hero.classList.remove('in-tunnel');
     disposables.forEach(resource => resource.dispose());
     if (renderer) { renderer.domElement.style.display = 'none'; renderer.dispose(); }
-    opacity(intro, 1, true); if (intro) { intro.style.removeProperty('transform'); intro.style.translate = 'none'; }
     opacity(featureCopy, 0, true); opacity(tools, 0, true);
     if (progressBar) progressBar.style.transform = 'scaleX(0)';
   }
@@ -104,11 +104,20 @@ import * as THREE from './vendor/three.js';
     } else measure();
     if (before <= bar.offsetHeight) scrollBy({top:hero.getBoundingClientRect().bottom-before,behavior:'instant'});
   }
-  let suspended = false;
-  function stopMark(hidden) {
-    if (hidden === suspended) return;
-    suspended = hidden;
-    document.dispatchEvent(new CustomEvent('sd:tunnel',{detail:hidden}));
+  let lastFlight = -1;
+  function frameOpening(progress) {
+    const flight = clamp(progress / .12);
+    if (flight === lastFlight) return;
+    lastFlight = flight;
+    const controls = 1-smooth(0,.04,progress);
+    openingControls.forEach(el => opacity(el,controls,true));
+    opacity(intro,1-smooth(.087,.12,progress),true);
+    // Reveal distant cards inside the bend first, then let the edges come into focus.
+    const radius = 27+100*smooth(.056,.108,progress);
+    host.style.maskImage = progress > .05 && progress < .108
+      ? 'radial-gradient(ellipse '+radius+'% '+radius+'%, black 58%, transparent)'
+      : '';
+    document.dispatchEvent(new CustomEvent('sd:tunnel',{detail:flight}));
   }
   function cameraDepth(progress) {
     for (let i = 1; i < path.length; i++) {
@@ -120,15 +129,12 @@ import * as THREE from './vendor/three.js';
     return path.at(-1)[1];
   }
   function updateCopy(progress) {
-    const introAlpha = 1-smooth(.002,.078,progress);
-    const sceneAlpha = smooth(.035,.10,progress);
-    opacity(intro,introAlpha,true);
-    intro.style.translate = '0 '+(-36*(1-introAlpha))+'px';
-    stopMark(introAlpha < .005);
+    frameOpening(progress);
+    const sceneAlpha = smooth(.05,.105,progress);
     hero.classList.toggle('in-tunnel',sceneAlpha > 0);
     hero.style.setProperty('--scene-alpha',sceneAlpha.toFixed(3));
     hero.style.setProperty('--scene-blur',((1-sceneAlpha)*7).toFixed(2)+'px');
-    opacity(tools,smooth(.055,.11,progress),true);
+    opacity(tools,smooth(.09,.125,progress),true);
     let index = -1, alpha = 0;
     features.forEach((item,i) => {
       const a = smooth(item.start+.045,item.start+.09,progress) * (1-smooth(item.start+.19,item.start+.235,progress));
@@ -165,6 +171,8 @@ import * as THREE from './vendor/three.js';
       const dt = lastTime ? Math.min(50,time-lastTime) : 16; lastTime = time;
       const lerp = 1-Math.exp(-dt/95);
       currentProgress = staticMode ? 0 : mix(currentProgress,targetProgress,lerp);
+      // Land exactly at rest so the mark resumes its idle motion after a reversal.
+      if (Math.abs(currentProgress-targetProgress) <= .00008) currentProgress = targetProgress;
       const featureFocus = features.reduce((value,item) => Math.max(value,smooth(item.start,item.start+.075,currentProgress)*(1-smooth(item.start+.18,item.start+.25,currentProgress))),0);
       const pointerWeight = staticMode ? 0 : 1-featureFocus*.78;
       cameraX = mix(cameraX,cursorX*pointerWeight,lerp);
@@ -195,7 +203,7 @@ import * as THREE from './vendor/three.js';
         placeCard(item,x,y,item.z,w,mix(.06,0,center),mix(item.x>0?-.3:.3,0,center),mix(item.x>0?-.06:.06,0,center),alpha);
       });
       updateCopy(currentProgress);
-      if (currentProgress > .035) renderer.render(scene,camera);
+      if (currentProgress > .05) renderer.render(scene,camera);
       host.dataset.ready = texturesLoaded ? 'true' : 'loading';
       host.dataset.progress = currentProgress.toFixed(4);
       host.dataset.cameraX = cameraX.toFixed(3);

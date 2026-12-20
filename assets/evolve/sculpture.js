@@ -8,19 +8,22 @@ function sculpture(canvas) {
     attribute vec4 facet;
     attribute vec3 profile;
     uniform vec4 pose;
-    uniform float aspect;
+    uniform vec4 framing;
+    uniform vec2 lens;
     varying vec3 normal,point;
     varying vec3 detail;
     mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,s,-s,c);}
     vec3 tilt(vec3 p){
-      p.xz=rot(-.47+pose.x*.29+pose.w*1.03)*p.xz;
-      p.yz=rot(-.23+pose.y*.24+.05*sin(pose.z*.62))*p.yz;
-      p.xy=rot(.21-.28*pose.w)*p.xy;
+      p.xz=rot(mix(-.47+pose.x*.29,.05,pose.w))*p.xz;
+      p.yz=rot(mix(-.23+pose.y*.24+.05*sin(pose.z*.62),0.,pose.w))*p.yz;
+      p.xy=rot(.21*(1.-pose.w))*p.xy;
       return p;
     }
     void main(){
       float u=profile.x, k=profile.y;
-      float a=.54+1.02*sin(6.283*u+pose.z*.42+.5)+.24*cos(u*14.+pose.x)+pose.y*.38+pose.w*1.8;
+      float a=.54+1.02*sin(6.283*u+pose.z*.42+.5)+.24*cos(u*14.+pose.x)+pose.y*.38;
+      // Turn the ribbons edge-on to open the upper bend for the camera.
+      a=mix(a,1.33+.16*sin(6.283*u),pose.w);
       float w=1.+.10*cos(12.*u+.3);
       vec3 up=vec3(spine.zw,0.);
       vec3 across = cos(a)*up + vec3(0.,0.,sin(a));
@@ -30,8 +33,10 @@ function sculpture(canvas) {
       normal=tilt(across*facet.z+depth*facet.w);
       point=tilt(p);
       detail=vec3(u,k,profile.z);
-      float scale=.635*(1.+.08*pose.w);
-      gl_Position=vec4(point.x*scale/aspect,point.y*scale,-point.z*.24,1.-point.z*.137);
+      vec2 target=vec2(-.26,.48)*lens.x;
+      float clipW=1.-point.z*lens.y;
+      vec2 projected=(point.xy-target)*framing.zw+framing.xy*clipW;
+      gl_Position=vec4(projected,-point.z*.24,clipW);
     }`
   const frag=`
     precision highp float;
@@ -107,39 +112,68 @@ function sculpture(canvas) {
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer())
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW)
   gl.enable(gl.DEPTH_TEST)
-  const pose=gl.getUniformLocation(program,'pose'),aspect=gl.getUniformLocation(program,'aspect'),light=gl.getUniformLocation(program,'lightMode')
-  let px=0,py=0,x=0,y=0,time=0,last=0,frame=0,visible=true,covered=false,progress=0
+  const pose=gl.getUniformLocation(program,'pose'),framing=gl.getUniformLocation(program,'framing'),lens=gl.getUniformLocation(program,'lens'),light=gl.getUniformLocation(program,'lightMode')
+  const art=canvas.parentElement, pin=canvas.closest('.immersive-pin')
+  const screen=pin.querySelector('.immersive-screen')
+  let px=0,py=0,x=0,y=0,time=0,last=0,frame=0,visible=true,flight=0
+  let originX,originY,destinationY,scaleX,scaleY,maxZoom
   function resize(){
-    const d=Math.min(2,devicePixelRatio,1150/Math.max(1,canvas.clientWidth))
-    canvas.width=Math.round(canvas.clientWidth*d); canvas.height=Math.round(canvas.clientHeight*d)
+    // Draw in the whole pinned area so the edges of the mark can leave the viewport.
+    // The original .art box still determines the exact resting pose on every breakpoint.
+    const box=art.getBoundingClientRect(), bounds=pin.getBoundingClientRect()
+    const {width,height}=bounds
+    if(!width||!height||!box.width)return
+    const left=box.left-bounds.left, top=box.top-bounds.top
+    Object.assign(canvas.style,{left:-left+'px',top:-top+'px',width:width+'px',height:height+'px'})
+    const d=Math.min(2,devicePixelRatio,2048/Math.max(width,height),Math.sqrt(2400000/(width*height)))
+    canvas.width=Math.round(width*d); canvas.height=Math.round(height*d)
     gl.viewport(0,0,canvas.width,canvas.height)
-    gl.uniform1f(aspect,canvas.width/canvas.height)
+    originX=(2*left+box.width)/width-1
+    originY=1-(2*top+box.height)/height
+    const viewHeight=screen.clientHeight||height
+    destinationY=viewHeight/height-1
+    scaleX=.635*box.width/width
+    scaleY=.635*box.width/height
+    maxZoom=Math.max(8,5.8*Math.max(width,viewHeight)/box.width)
     schedule()
   }
+  function ease(t){
+    const v=Math.min(1,Math.max(0,t))
+    return v*v*(3-2*v)
+  }
   function schedule(){
-    if(!frame && !covered && visible && !document.hidden && !gl.isContextLost())frame=requestAnimationFrame(paint)
+    if(!frame && flight<1 && visible && !document.hidden && !gl.isContextLost())frame=requestAnimationFrame(paint)
   }
   function paint(now){
     frame=0
-    if(covered||!visible)return
+    if(flight>=1||!visible)return
     const stop=document.documentElement.classList.contains('motion-paused')
-    const dt=stop?0:Math.min(.064,(now-last)*.001)
+    const dt=stop?0:Math.max(0,Math.min(.064,(now-last)*.001))
     last=now; time+=dt
     x+=(px-x)*(1-Math.exp(-dt*5)); y+=(py-y)*(1-Math.exp(-dt*5))
-    progress+=(Math.min(1,Math.max(0,scrollY/innerHeight))-progress)*(1-Math.exp(-dt*9))
+    const center=ease(flight/.60), align=ease(flight/.78)
+    const zoom=Math.pow(maxZoom,flight*flight)
+    gl.uniform4f(framing,originX*(1-center),originY+(destinationY-originY)*center,scaleX*zoom,scaleY*zoom)
+    gl.uniform2f(lens,ease((flight-.18)/.56),.137+.38*flight*flight)
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-    gl.uniform4f(pose,x,y,time,progress)
+    gl.uniform4f(pose,x,y,time,align)
     gl.uniform1f(light,document.documentElement.dataset.theme==='light'?1:0)
     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)
     canvas.classList.add('ready')
-    if(!stop)schedule()
+    if(!stop&&!flight)schedule()
   }
-  new ResizeObserver(resize).observe(canvas)
+  const observer=new ResizeObserver(resize)
+  for(const element of [pin,art,screen])observer.observe(element)
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(canvas)
   window.addEventListener('pointermove',e=>{
     if(e.pointerType==='mouse'){px=2*e.clientX/innerWidth-1;py=2*e.clientY/innerHeight-1}
   },{passive:true})
-  document.addEventListener('sd:tunnel',e=>{covered=e.detail;schedule()})
+  document.addEventListener('sd:tunnel',e=>{
+    // During the zoom draw both scenes on the same frame, even on quick reversals.
+    flight=e.detail
+    cancelAnimationFrame(frame)
+    if(!gl.isContextLost())paint(performance.now())
+  })
   document.addEventListener('visibilitychange',schedule)
   canvas.addEventListener('webglcontextlost',()=>{visible=false;canvas.classList.remove('ready')})
   resize()
